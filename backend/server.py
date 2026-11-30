@@ -7,6 +7,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 import asyncio  # noqa: E402
 import logging  # noqa: E402
+import os  # noqa: E402
 from contextlib import asynccontextmanager, suppress  # noqa: E402
 
 from fastapi import FastAPI, Request  # noqa: E402
@@ -19,6 +20,7 @@ from webborders.config import settings  # noqa: E402
 from webborders.http_security import MAX_REQUEST_BYTES, BodySizeLimitMiddleware, SecurityHeadersMiddleware  # noqa: E402
 from webborders.routers import account, admin, agent_api, auth, exports, insights, services  # noqa: E402
 from webborders.security import request_ip_hash  # noqa: E402
+from webborders.frontend import mount_frontend  # noqa: E402
 from webborders.users import seed_admin  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -81,3 +83,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization", "X-WebBorders-Client"],
 )
 app.add_middleware(SecurityHeadersMiddleware)
+
+# Optional same-origin frontend. Register after all API and OpenAPI routes.
+if frontend_dir := os.environ.get("WEBBORDERS_FRONTEND_DIR"):
+    mount_frontend(app, Path(frontend_dir))
