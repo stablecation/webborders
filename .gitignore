@@ -30,7 +30,17 @@ next-env.d.ts
 dist/
 dist
 
-# Environment files (comprehensive coverage)
+# Environment files (comprehensive coverage). Templates are named env.example.
+.env
+.env.*
+*.env
+
+# Internal files of the hosted development workspace; not part of the public source
+memory/
+test_reports/
+test_result.md
+design_guidelines.json
+.screenshots/
 
 *token.json*
 *credentials.json*

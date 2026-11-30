@@ -28,8 +28,8 @@ jobs:
     env:
       MONGO_URL: mongodb://localhost:27017
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -39,7 +39,8 @@ jobs:
       - run: pytest
 
   agent:
-    runs-on: ubuntu-latest
+    # Python 3.9 is not published for newer runner images.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.9", "3.12"]
@@ -47,8 +48,8 @@ jobs:
       run:
         working-directory: agent
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install ".[test]"
@@ -60,10 +61,10 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "22"
       - run: node scripts/standalone.js
       - run: yarn install --network-timeout 600000
       - run: CI=true yarn test --watchAll=false
@@ -75,8 +76,8 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - run: python scripts/render_contributor_tasks.py --check
@@ -87,8 +88,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [backend, agent, frontend]
     steps:
-      - uses: actions/checkout@v4
-      - run: cp .env.example .env && sed -i "s/^JWT_SECRET=.*/JWT_SECRET=ci-$(openssl rand -hex 16)/; s/^IP_HASH_SECRET=.*/IP_HASH_SECRET=ci-$(openssl rand -hex 16)/" .env
+      - uses: actions/checkout@v5
+      - run: cp env.example .env && sed -i "s/^JWT_SECRET=.*/JWT_SECRET=ci-$(openssl rand -hex 16)/; s/^IP_HASH_SECRET=.*/IP_HASH_SECRET=ci-$(openssl rand -hex 16)/" .env
       - run: docker compose build
       - run: docker compose up -d
       - name: Wait for the API

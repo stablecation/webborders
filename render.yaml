@@ -1,0 +1,59 @@
+# Render Blueprint: one public web service (nginx + frontend) and one private backend.
+# The browser only ever talks to the web service, so pages and API share one origin.
+# Setup steps: DEPLOYMENT.md
+services:
+  - type: pserv
+    name: webborders-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: webborders
+      - key: JWT_SECRET
+        generateValue: true
+      - key: IP_HASH_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      # Only the web service below may supply X-Forwarded-For. Verify both values on Admin → Deployment.
+      - key: TRUSTED_PROXIES
+        value: 10.0.0.0/8
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
+      - key: REFERENCE_AGENT_ENABLED
+        value: "true"
+
+  - type: web
+    name: webborders
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: WB_BACKEND_HOSTPORT
+        fromService:
+          type: pserv
+          name: webborders-api
+          property: hostport
+      # Public origin of this service, e.g. https://webborders.onrender.com (used at build time).
+      - key: REACT_APP_BACKEND_URL
+        sync: false
+      - key: REACT_APP_REPOSITORY_URL
+        value: https://github.com/stablecation/webborders

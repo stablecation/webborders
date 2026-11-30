@@ -44,8 +44,8 @@ WebBorders complements these projects. Where a status change needs explaining, O
 Requirements: Docker 24+ with the Compose plugin.
 
 ```bash
-git clone https://github.com/YOUR-ORG/webborders.git && cd webborders
-cp .env.example .env
+git clone https://github.com/stablecation/webborders.git && cd webborders
+cp env.example .env
 # Edit .env: set JWT_SECRET, IP_HASH_SECRET, ADMIN_EMAIL and ADMIN_PASSWORD.
 #   openssl rand -hex 32   # run twice, once for each secret
 docker compose up -d --build
@@ -61,7 +61,7 @@ Run a volunteer agent against your own instance:
 docker compose --profile agent up -d agent
 ```
 
-See [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) for TLS, backups, upgrades and every configuration option.
+See [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) for TLS, backups, upgrades and every configuration option, and [DEPLOYMENT.md](DEPLOYMENT.md) for Render + MongoDB Atlas.
 
 ## Local development
 
@@ -73,14 +73,14 @@ docker run -d --name wb-mongo -p 27017:27017 mongo:7
 cd backend
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.dev.txt
-cp .env.example .env        # then edit secrets
+cp env.example .env        # then edit secrets
 uvicorn server:app --reload --port 8001
 
-# Frontend (Node 20+, yarn)
+# Frontend (Node 22+, yarn)
 cd frontend
 node scripts/standalone.js  # removes hosting-specific scripts; see docs/SELF_HOSTING.md
 yarn install
-cp .env.example .env        # REACT_APP_BACKEND_URL=http://localhost:8001
+cp env.example .env        # REACT_APP_BACKEND_URL=http://localhost:8001
 yarn start
 
 # Agent (Python 3.9+, no dependencies)

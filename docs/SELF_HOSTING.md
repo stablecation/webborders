@@ -11,8 +11,8 @@ WebBorders runs anywhere Docker runs. It has no external service dependencies be
 ## Install
 
 ```bash
-git clone https://github.com/YOUR-ORG/webborders.git && cd webborders
-cp .env.example .env
+git clone https://github.com/stablecation/webborders.git && cd webborders
+cp env.example .env
 openssl rand -hex 32   # use for JWT_SECRET
 openssl rand -hex 32   # use for IP_HASH_SECRET
 $EDITOR .env           # set secrets, ADMIN_EMAIL, ADMIN_PASSWORD, PUBLIC_URL
