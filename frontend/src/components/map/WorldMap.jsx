@@ -63,6 +63,7 @@ export const WorldMap = ({ countries = [], vantage = "community", windowHours = 
   const hoverId = useRef(null);
   const onSelectRef = useRef(onSelect);
   const [ready, setReady] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   const [hover, setHover] = useState(null);
   const { theme } = useTheme();
   const byCode = useMemo(() => Object.fromEntries(countries.map((c) => [c.country, c])), [countries]);
@@ -73,12 +74,20 @@ export const WorldMap = ({ countries = [], vantage = "community", windowHours = 
 
   useEffect(() => {
     const palette = PALETTES[document.documentElement.classList.contains("dark") ? "dark" : "light"];
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: { version: 8, sources: {}, layers: [{ id: "ocean", type: "background", paint: { "background-color": palette.ocean } }] },
-      center: [12, 22], zoom: 0.9, minZoom: 0.5, maxZoom: 6, renderWorldCopies: false,
-      dragRotate: false, pitchWithRotate: false, attributionControl: false,
-    });
+    let map;
+    try {
+      map = new maplibregl.Map({
+        container: containerRef.current,
+        style: { version: 8, sources: {}, layers: [{ id: "ocean", type: "background", paint: { "background-color": palette.ocean } }] },
+        center: [12, 22], zoom: 0.9, minZoom: 0.5, maxZoom: 6, renderWorldCopies: false,
+        dragRotate: false, pitchWithRotate: false, attributionControl: false,
+      });
+    } catch {
+      // Unavailable WebGL (e.g. disabled hardware acceleration or a remote browser)
+      // must never crash the rest of the React application.
+      setUnavailable(true);
+      return;
+    }
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "Boundaries: Natural Earth" }));
@@ -137,7 +146,14 @@ export const WorldMap = ({ countries = [], vantage = "community", windowHours = 
 
   return (
     <div className="relative overflow-hidden rounded-xl border" style={{ height }}>
-      <div ref={containerRef} data-testid={testId} className="h-full w-full" aria-label="World availability map" role="region" />
+      <div ref={containerRef} data-testid={testId} className="h-full w-full" aria-label="World availability map" role="region" hidden={unavailable} />
+      {unavailable && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background p-6 text-center" role="status" data-testid="map-unavailable">
+          <p className="font-semibold">Interactive map unavailable</p>
+          <p className="max-w-sm text-sm text-muted-foreground">This browser could not initialize the map. Live measurements and country details are still available.</p>
+          <a className="rounded-md border px-4 py-2 text-sm font-medium text-primary hover:underline" href="/countries">Browse countries</a>
+        </div>
+      )}
       {hover && <MapTooltip hover={hover} info={byCode[hover.iso]} vantage={vantage} windowHours={windowHours} />}
     </div>
   );
