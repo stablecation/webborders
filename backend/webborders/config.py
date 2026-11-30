@@ -80,7 +80,7 @@ class Settings:
         self.trusted_proxy_hops = _int("TRUSTED_PROXY_HOPS", 1)
         if self.trusted_proxy_hops < 1:
             raise ValueError("TRUSTED_PROXY_HOPS must be at least 1")
-        self.public_base_url = parse_public_base_url(os.environ.get("PUBLIC_BASE_URL", ""))
+        self.public_base_url = parse_public_base_url(os.environ.get("PUBLIC_BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL", ""))
         self.hsts_max_age = max(0, _int("HSTS_MAX_AGE", 31536000 if self.cookie_secure else 0))
         self.hsts_include_subdomains = _bool("HSTS_INCLUDE_SUBDOMAINS", False)
 
