@@ -33,16 +33,9 @@ export function AuthProvider({ children }) {
       return data;
     },
     register: async (email, password) => {
-      // Registration answers the same for new and existing addresses, so signing in is a separate step.
+      // Registration answers the same for new and existing addresses and never signs in; logging in is a separate step.
       await api.post("/auth/register", { email, password });
-      try {
-        const { data } = await api.post("/auth/login", { email, password });
-        setUser(data);
-        return data;
-      } catch (error) {
-        if (error?.response?.status === 401) return null;
-        throw error;
-      }
+      return null;
     },
     logout: async () => {
       await api.post("/auth/logout");
