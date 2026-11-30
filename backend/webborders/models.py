@@ -43,11 +43,12 @@ class BaseDocument(BaseModel):
 class UserDoc(BaseDocument):
     email: str
     role: Literal["admin", "contributor"]
-    password_hash: str
+    github_login: Optional[str] = None
+    password_hash: Optional[str] = None
     created_at: datetime
 
     def public(self) -> dict:
-        return {"id": self.id, "email": self.email, "role": self.role, "created_at": iso(self.created_at)}
+        return {"id": self.id, "email": self.email, "github_login": self.github_login, "role": self.role, "created_at": iso(self.created_at)}
 
 
 class SessionDoc(BaseDocument):

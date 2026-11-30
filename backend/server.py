@@ -71,7 +71,9 @@ async def guard(request: Request, call_next):
     return response
 
 
-for module in (auth, services, insights, exports, agent_api, account, admin):
+from webborders import github_login  # noqa: E402
+
+for module in (github_login, auth, services, insights, exports, agent_api, account, admin):
     app.include_router(module.router)
 
 _origins = settings.cors_origins or []

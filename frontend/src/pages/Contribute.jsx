@@ -134,7 +134,7 @@ export default function Contribute() {
         eyebrow="Contribute"
         title="Help map how the internet really behaves"
         description="WebBorders is built so that small contributions matter: one agent adds a vantage point, one file adds a service, one pull request improves the methodology."
-        actions={user !== null && <Button asChild data-testid={user ? "contribute-my-agents" : "contribute-create-account"}><Link to={user ? "/account" : "/register"}>{user ? "Open My agents" : "Create a contributor account"}</Link></Button>}
+        actions={user !== null && <Button asChild data-testid={user ? "contribute-my-agents" : "contribute-create-account"}><Link to={user ? "/account" : "/login"}>{user ? "Open My agents" : "Sign in with GitHub"}</Link></Button>}
       />
       <section aria-labelledby="github-contributions" className="mt-6">
         <h2 id="github-contributions" className="mb-2 text-xl font-semibold">Contribute on GitHub</h2>
@@ -157,7 +157,7 @@ export default function Contribute() {
       <section id="agent" className="mt-14 scroll-mt-24">
         <Panel title="Run a monitoring agent" description="Requires Python 3.9+ or Docker. No other dependencies.">
           <ol className="mb-6 grid gap-4 text-sm md:grid-cols-3">
-            <li><span className="font-mono text-primary">1.</span> {user === false ? <><Link to="/register" className="wb-link">Create an account</Link> and open</> : "Open"} <Link to="/account" className="wb-link">My agents</Link>.</li>
+            <li><span className="font-mono text-primary">1.</span> {user === false ? <><Link to="/login" className="wb-link">Sign in with GitHub</Link> and open</> : "Open"} <Link to="/account" className="wb-link">My agents</Link>.</li>
             <li><span className="font-mono text-primary">2.</span> Create an agent key. Declare your country and network type honestly; the key is shown once.</li>
             <li><span className="font-mono text-primary">3.</span> Download the agent and start it with your key using one of the options below.</li>
           </ol>

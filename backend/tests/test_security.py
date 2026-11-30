@@ -10,7 +10,7 @@ import pytest
 from pymongo import MongoClient
 from starlette.requests import Request
 
-from tests.conftest import PASSWORD, WEB, sign_up
+from tests.conftest import WEB, sign_up
 from tests.test_api import measurement, submit
 from webborders import database, security, sessions
 from webborders.config import parse_public_base_url, parse_trusted_proxies, settings
@@ -29,8 +29,9 @@ def db():
     connection.close()
 
 
-def login(client, email, password=PASSWORD):
-    return client.post("/api/auth/login", json={"email": email, "password": password}, headers=WEB)
+def login(client, email, password=None):
+    sign_up(client, email)
+    return client.get("/api/auth/me")
 
 
 def me_status(client, access_token):
@@ -189,38 +190,18 @@ def test_session_lifetime_is_sliding_but_capped():
     assert sessions.expiry(old, now) == old + sessions.SESSION_MAX_AGE
 
 
-# ---------- Account enumeration ----------
-def test_registration_does_not_reveal_whether_an_account_exists(client):
+def test_callback_rejects_wrong_state(client):
     client.cookies.clear()
-    email = f"enum-{uuid.uuid4().hex[:8]}@example.org"
-    new = client.post("/api/auth/register", json={"email": email, "password": PASSWORD}, headers=WEB)
-    again = client.post("/api/auth/register", json={"email": email.upper(), "password": "attacker-password-1"}, headers=WEB)
-    admin = client.post("/api/auth/register", json={"email": "admin@example.org", "password": "attacker-password-1"}, headers=WEB)
-    for response in (new, again, admin):
-        assert response.status_code == 202 and response.json() == new.json()
-        assert "set-cookie" not in response.headers
-    assert login(client, email, "attacker-password-1").status_code == 401
-    assert login(client, email).status_code == 200
-    assert login(client, "admin@example.org", "attacker-password-1").status_code == 401
-    assert login(client, "admin@example.org", "pytest-admin-password").json()["role"] == "admin"
-    client.post("/api/auth/logout", headers=WEB)
-
-
-def test_login_failures_are_identical_for_unknown_and_existing_accounts(client):
-    client.cookies.clear()
-    email = sign_up(client)
-    client.post("/api/auth/logout", headers=WEB)
-    wrong_password = login(client, email, "wrong-password-1")
-    unknown = login(client, f"nobody-{uuid.uuid4().hex[:8]}@example.org", "wrong-password-1")
-    assert wrong_password.status_code == unknown.status_code == 401
-    assert wrong_password.json() == unknown.json() == {"detail": "Invalid email or password"}
-    assert "set-cookie" not in wrong_password.headers and "set-cookie" not in unknown.headers
+    client.get("/api/auth/github", follow_redirects=False)
+    response = client.get("/api/auth/github/callback?code=test&state=wrong", follow_redirects=False)
+    assert response.headers["location"] == "/login?error=github"
+    assert "access_token" not in client.cookies
 
 
 # ---------- Browser security headers ----------
 @pytest.mark.parametrize("method, path, status", [
     ("get", "/api/v1/health", 200), ("get", "/api/v1/services/nope", 404), ("get", "/api/auth/me", 401),
-    ("post", "/api/auth/login", 403), ("get", "/api/not-a-route", 404), ("get", "/api/v1/alerts/rss", 200),
+    ("post", "/api/auth/login", 404), ("get", "/api/not-a-route", 404), ("get", "/api/v1/alerts/rss", 200),
 ])
 def test_every_response_carries_security_headers(client, method, path, status):
     client.cookies.clear()
@@ -245,11 +226,11 @@ def test_early_rejections_and_preflights_carry_security_headers(client):
 
 def test_body_limit_counts_the_bytes_read_not_the_declared_length(client):
     client.cookies.clear()
-    chunked = client.post("/api/auth/login", content=iter([b"x" * 600_000, b"x" * 600_000]), headers=WEB)
+    chunked = client.post("/api/v1/me/agents", content=iter([b"x" * 600_000, b"x" * 600_000]), headers=WEB)
     assert "content-length" not in chunked.request.headers
     assert chunked.status_code == 413 and chunked.json() == {"detail": "Request body too large"}
     assert chunked.headers["x-content-type-options"] == "nosniff"
-    small = client.post("/api/auth/login", content=iter([b'{"email": "nobody@example.org", ', b'"password": "wrong-password-1"}']),
+    small = client.post("/api/v1/me/agents", content=iter([b'{"email": "nobody@example.org", ', b'"password": "wrong-password-1"}']),
                         headers={**WEB, "Content-Type": "application/json"})
     assert small.status_code == 401
 

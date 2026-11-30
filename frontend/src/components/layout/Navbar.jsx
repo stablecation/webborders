@@ -44,7 +44,6 @@ const AccountMenu = () => {
     return (
       <div className="hidden items-center gap-1 sm:flex">
         <Button asChild variant="ghost" size="sm" data-testid="nav-link-login"><Link to="/login">{t("nav.login")}</Link></Button>
-        <Button asChild variant="outline" size="sm" data-testid="nav-link-register"><Link to="/register">{t("nav.register")}</Link></Button>
       </div>
     );
   }
@@ -68,7 +67,7 @@ const MobileMenu = () => {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const links = [...PRIMARY_LINKS, ...MORE_LINKS, ["contribute", "/contribute"], ...(user ? [] : [["login", "/login"], ["register", "/register"]])];
+  const links = [...PRIMARY_LINKS, ...MORE_LINKS, ["contribute", "/contribute"], ...(user ? [] : [["login", "/login"]])];
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
