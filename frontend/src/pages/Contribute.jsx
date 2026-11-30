@@ -1,3 +1,4 @@
+import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, Code2, GitPullRequest, Github, Languages, MessageSquare, Radio } from "lucide-react";
@@ -126,13 +127,14 @@ const RepoLinks = () => REPOSITORY_PUBLISHED ? (
 );
 
 export default function Contribute() {
+  const { user } = useAuth();
   return (
     <div className="wb-container">
       <PageHeader
-        eyebrow="Become a contributor"
+        eyebrow="Contribute"
         title="Help map how the internet really behaves"
         description="WebBorders is built so that small contributions matter: one agent adds a vantage point, one file adds a service, one pull request improves the methodology."
-        actions={<Button asChild data-testid="contribute-create-account"><Link to="/register">Create a contributor account</Link></Button>}
+        actions={user !== null && <Button asChild data-testid={user ? "contribute-my-agents" : "contribute-create-account"}><Link to={user ? "/account" : "/register"}>{user ? "Open My agents" : "Create a contributor account"}</Link></Button>}
       />
       <div className="mt-6"><RepoLinks /></div>
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
@@ -150,7 +152,7 @@ export default function Contribute() {
       <section id="agent" className="mt-14 scroll-mt-24">
         <Panel title="Run a monitoring agent" description="Requires Python 3.9+ or Docker. No other dependencies.">
           <ol className="mb-6 grid gap-4 text-sm md:grid-cols-3">
-            <li><span className="font-mono text-primary">1.</span> <Link to="/register" className="wb-link">Create an account</Link> and open <Link to="/account" className="wb-link">My agents</Link>.</li>
+            <li><span className="font-mono text-primary">1.</span> {user === false ? <><Link to="/register" className="wb-link">Create an account</Link> and open</> : "Open"} <Link to="/account" className="wb-link">My agents</Link>.</li>
             <li><span className="font-mono text-primary">2.</span> Create an agent key. Declare your country and network type honestly; the key is shown once.</li>
             <li><span className="font-mono text-primary">3.</span> Download the agent and start it with your key using one of the options below.</li>
           </ol>
