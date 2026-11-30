@@ -3,7 +3,6 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { applyCsp, buildPolicy } = require("../../plugins/csp/csp-html-plugin");
-const { cleanHtml } = require("../../scripts/standalone");
 
 const root = path.resolve(__dirname, "../..");
 const indexHtml = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
@@ -49,15 +48,14 @@ describe("Content-Security-Policy of the production page", () => {
 });
 
 describe("standalone (self-hosted) page", () => {
-  const standalone = cleanHtml(indexHtml);
 
   test("has no inline or third-party scripts", () => {
-    expect(standalone).not.toMatch(/<script/);
-    expect(directive(buildPolicy(standalone), "script-src")).toBe("script-src 'self'");
+    expect(indexHtml).not.toMatch(/<script/);
+    expect(directive(buildPolicy(indexHtml), "script-src")).toBe("script-src 'self'");
   });
 
   test("nginx sends the same policy as a header, plus frame protection", () => {
-    expect(nginxHeader("Content-Security-Policy")).toBe(`${buildPolicy(standalone)}; frame-ancestors 'none'`);
+    expect(nginxHeader("Content-Security-Policy")).toBe(`${buildPolicy(indexHtml)}; frame-ancestors 'none'`);
   });
 
   test("nginx sends the remaining browser security headers", () => {

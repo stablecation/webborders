@@ -17,7 +17,7 @@ Follow "Local development" in the [README](README.md). In short: MongoDB 7, Pyth
 ```bash
 cd backend && pip install -r requirements.dev.txt && pytest
 cd agent && pip install -e .[test] && pytest
-cd frontend && node scripts/standalone.js && yarn install && CI=true yarn test --watchAll=false
+cd frontend && yarn install && CI=true yarn test --watchAll=false
 ```
 
 Backend tests create a uniquely named throwaway database (`webborders_pytest_<random>`) on the MongoDB at `MONGO_URL` and drop only that database afterwards. Never point tests at a production server.

@@ -100,7 +100,6 @@ History rewriting is destructive, does not guarantee privacy, and is independent
 ```bash
 git clone https://github.com/stablecation/webborders.git && cd webborders
 git checkout --orphan clean
-git rm -r -q --cached .emergent .gitconfig 2>/dev/null || true   # hosting-workspace files, optional
 git add -A
 git commit -m "WebBorders 0.1.0"
 git branch -M clean main

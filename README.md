@@ -78,7 +78,6 @@ uvicorn server:app --reload --port 8001
 
 # Frontend (Node 22+, yarn)
 cd frontend
-node scripts/standalone.js  # removes hosting-specific scripts; see docs/SELF_HOSTING.md
 yarn install
 cp env.example .env        # REACT_APP_BACKEND_URL=http://localhost:8001
 yarn start
