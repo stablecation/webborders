@@ -131,6 +131,6 @@ New service adapters are the easiest way in: one file, no framework knowledge ne
 
 ## Third-party data
 
-- Country boundaries: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- Country boundaries: [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2) (public domain), 1:10m admin-0 countries and disputed boundaries. The default India-viewpoint map shows India’s claimed outline, while the current-administration option shows Natural Earth’s de facto boundaries. See [map methodology](docs/METHODOLOGY.md#map-boundaries).
 - Map rendering: [MapLibre GL JS](https://maplibre.org/) (BSD-3-Clause).
 - The agent can optionally ask Cloudflare's public `/cdn-cgi/trace` endpoint which country it appears to be in (`webborders-agent detect-country`); nothing is sent to Cloudflare beyond that request.
