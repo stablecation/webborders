@@ -30,11 +30,11 @@ export const CopyButton = ({ value, testId, label = "Copy", className }) => {
 };
 
 export const CodeBlock = ({ code, language = "bash", testId, copyTestId, className }) => (
-  <div data-testid={testId} className={cn("group relative overflow-hidden rounded-lg border bg-muted/50", className)}>
-    <div className="flex items-center justify-between border-b px-3 py-1.5">
+  <div data-testid={testId} className={cn("group relative w-full min-w-0 max-w-full overflow-hidden rounded-lg border bg-muted/50", className)}>
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-1.5">
       <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{language}</span>
       <CopyButton value={code} testId={copyTestId} />
     </div>
-    <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground"><code>{code}</code></pre>
+    <pre tabIndex={0} className={cn("w-full min-w-0 max-w-full overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground", language === "secret" ? "whitespace-pre-wrap break-all" : "whitespace-pre")}><code>{code}</code></pre>
   </div>
 );

@@ -202,7 +202,7 @@ const DeliveriesDialog = ({ hook, onClose }) => {
         <DialogHeader><DialogTitle>Recent deliveries</DialogTitle><DialogDescription className="break-all">{hook?.url}</DialogDescription></DialogHeader>
         {isLoading ? <Loading /> : !data?.items.length ? <p className="text-sm text-muted-foreground">No deliveries yet.</p> : (
           <ul className="divide-y text-sm">{data.items.map((d) => (
-            <li key={d.id} className="flex justify-between py-2"><span>{d.event_type} · <span className={d.ok ? "text-emerald-600" : "text-rose-600"}>{d.ok ? `HTTP ${d.status_code}` : d.error || `HTTP ${d.status_code}`}</span></span><span className="text-xs text-muted-foreground">{formatDateTime(d.attempted_at)}</span></li>
+            <li key={d.id} className="flex flex-wrap justify-between gap-2 py-2"><span className="min-w-0 break-all">{d.event_type} · <span className={d.ok ? "text-emerald-600" : "text-rose-600"}>{d.ok ? `HTTP ${d.status_code}` : d.error || `HTTP ${d.status_code}`}</span></span><span className="text-xs text-muted-foreground">{formatDateTime(d.attempted_at)}</span></li>
           ))}</ul>
         )}
       </DialogContent>
@@ -243,14 +243,14 @@ const WebhooksTab = ({ onSecret }) => {
         <ul className="divide-y" data-testid="my-webhooks-list">
           {data.items.map((h) => (
             <li key={h.id} className="flex flex-wrap items-center justify-between gap-3 py-3" data-testid={`webhook-${h.id}`}>
-              <div className="min-w-0">
-                <p className="truncate font-mono text-sm">{h.url}</p>
+              <div className="min-w-0 max-w-full flex-1 basis-64">
+                <p className="break-all font-mono text-sm">{h.url}</p>
                 <p className="text-xs text-muted-foreground">
                   {h.active ? "active" : "disabled after repeated failures"} · services: {h.service_slugs.join(", ") || "all"} · countries: {h.countries.join(", ") || "all"} · vantage: {h.vantages.join(", ") || "all"}
                   {h.last_status && ` · last delivery: ${h.last_status}`}
                 </p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" onClick={() => test(h.id)} data-testid={`webhook-test-${h.id}`}><Send /> Test</Button>
                 <Button size="sm" variant="outline" onClick={() => setDeliveries(h)} data-testid={`webhook-deliveries-${h.id}`}>Deliveries</Button>
                 <AlertDialog>

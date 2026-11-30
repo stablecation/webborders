@@ -59,6 +59,12 @@ Agents declare a network type. Cloud, VPS and datacenter agents (including the b
 
 Agent location is **self-declared** by the volunteer. The reference agent derives its country from Cloudflare's public trace endpoint or from `REFERENCE_AGENT_COUNTRY`. Independent GeoIP verification is on the roadmap. Treat country attribution with corresponding caution.
 
+## Map boundaries
+
+The interactive map uses [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson), public-domain 1:10m data: `ne_10m_admin_0_countries.geojson`, `ne_10m_admin_0_countries_ind.geojson` and `ne_10m_admin_0_boundary_lines_disputed_areas.geojson`. The files are bundled locally, simplified at a tolerance of 0.025 degrees and stored at four decimal places. Each polygon has a unique Natural Earth admin-0 identifier; monitoring data and navigation use the separate supported ISO country code.
+
+The default **India (official claims)** view uses the India-viewpoint polygons for India, Pakistan and China, including India's claimed areas administered by Pakistan or China; the separate Siachen feature is absorbed into the India polygon. Other countries retain Natural Earth's default geometry. **Current administration** displays the default Natural Earth polygons. Dashed lines identify selected disputed or claim boundaries from the source. Neither view resolves sovereignty disputes, and country-level availability colors do not imply observations across every part of a displayed polygon. The geographic selector never changes measurement attribution.
+
 ## What results do not mean
 
 - `unreachable` does **not** mean blocked or censored. Outages, routing incidents, DNS misconfiguration, local network policies, captive portals and deliberate interference can all produce the same observation.
