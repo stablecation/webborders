@@ -42,7 +42,7 @@ export default function Compare() {
     <div className="wb-container">
       <PageHeader eyebrow="Compare" title="Compare services and regions" description="See the same service across several countries, or several services in one country, side by side." />
       <Tabs value={mode} onValueChange={setMode} className="mt-6">
-        <TabsList>
+        <TabsList className="h-auto flex-wrap justify-start">
           <TabsTrigger value="regions" data-testid="compare-mode-regions">One service, many regions</TabsTrigger>
           <TabsTrigger value="services" data-testid="compare-mode-services">Many services, one region</TabsTrigger>
         </TabsList>

@@ -19,7 +19,7 @@ Public `GET` requests are rate limited per client (`PUBLIC_API_RATE_LIMIT_PER_MI
 | `GET /measurements/latest` | Latest measurements across services | `limit`, `vantage` |
 | `GET /history` | History for any combination | `service`, `country`, `vantage`, `days` |
 | `GET /map` | Per-country status for the map | `service`, `vantage` (default `community`) |
-| `GET /compare` | Side-by-side history | `services` (≤ 4, comma-separated), `countries` (≤ 6), `vantage`, `days` (≤ 30) |
+| `GET /compare` | Side-by-side history | `services` (required, ≤ 4, comma-separated), `countries` (required, ≤ 6), `vantage`, `days` (≤ 30) |
 | `GET /targets` | Public list of approved targets (used by `webborders-agent check`) | – |
 | `GET /countries` | Countries with measurement coverage | – |
 | `GET /countries/{code}` | Per-service status in one country | – |
@@ -118,7 +118,7 @@ Browser clients only. Cookie-based; state-changing requests must send `X-WebBord
 | --- | --- |
 | `GET /agents` | Your agents (with private label, ASN, key hint) |
 | `POST /agents` | `{label, country, network_type, asn?}` → returns the key once |
-| `POST /agents/{public_id}/revoke` | Revoke immediately |
+| `POST /agents/{public_id}/revoke` | Revoke immediately; accepted measurements stay in the dataset (admins suspend an agent to exclude them) |
 | `GET /webhooks` | Your webhooks |
 | `POST /webhooks` | `{url, description?, service_slugs[], countries[], vantages[]}` → returns the signing secret once |
 | `DELETE /webhooks/{id}` | Delete |

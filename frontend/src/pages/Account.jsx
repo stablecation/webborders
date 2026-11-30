@@ -253,7 +253,13 @@ const WebhooksTab = ({ onSecret }) => {
               <div className="flex gap-2">
                 <Button size="sm" variant="outline" onClick={() => test(h.id)} data-testid={`webhook-test-${h.id}`}><Send /> Test</Button>
                 <Button size="sm" variant="outline" onClick={() => setDeliveries(h)} data-testid={`webhook-deliveries-${h.id}`}>Deliveries</Button>
-                <Button size="sm" variant="ghost" onClick={() => remove(h.id)} aria-label="Delete webhook" data-testid={`webhook-delete-${h.id}`}><Trash2 /></Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild><Button size="sm" variant="ghost" aria-label="Delete webhook" data-testid={`webhook-delete-${h.id}`}><Trash2 /></Button></AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader><AlertDialogTitle>Delete this webhook?</AlertDialogTitle><AlertDialogDescription className="break-all">{h.url} will stop receiving alerts. This cannot be undone.</AlertDialogDescription></AlertDialogHeader>
+                    <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => remove(h.id)} data-testid={`webhook-delete-confirm-${h.id}`}>Delete webhook</AlertDialogAction></AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </div>
             </li>
           ))}

@@ -55,7 +55,7 @@ export default function CountryDetail() {
           <ExportButtons params={{ country: c.code, days: 30 }} testPrefix="country-export" />
         </>}
       />
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px] [&>*]:min-w-0">
         <Tabs defaultValue="community">
           <TabsList>
             <TabsTrigger value="community" data-testid="country-tab-community">{t("vantage.community")}</TabsTrigger>

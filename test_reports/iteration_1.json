@@ -1,0 +1,47 @@
+{
+  "summary": "First full E2E run of WebBorders against the public preview URL. Backend: 45/45 public-URL tests pass in the new suite (/app/backend/tests/e2e/test_webborders_public_e2e.py). It covers every public GET endpoint, RSS, CSV/JSON export, docs, the agent.zip download, the 30 contributor tasks, auth (header requirement, httpOnly cookies, wrong password, short password, me/logout, contributor denied admin), the agent key lifecycle (tasks, accepted measurement, unknown_service, implausible_duration, duplicate rejection, revoked key 401, suspended key 403, max 3 active), webhook SSRF refusal (127.0.0.1, localhost, http, .internal, 10.x), the public webhook create/test/deliveries/delete flow, and admin suspend/reinstate plus pausing and re-enabling a service. The existing 41 unit tests still pass. Playbook checks: bcrypt hashes start with $2b$, cookies are httpOnly, lockout triggers on the 6th attempt (429, and the correct password is also refused while locked), and the admin seed only creates the account if missing (code review). Frontend: all public pages render without JS page errors. The map renders with hatching and a tooltip, and the community/datacenter toggle and service select work. Compare charts render. Contribute copy buttons and task filters work, as do the theme toggle, the 404 page, register/login/logout, the wrong-password error, the agent create dialog with the one-time secret and docker/python commands, revoke confirmation, webhook SSRF errors in the UI, the 'Test failed: HTTP 405' toast, the deliveries dialog, webhook delete, the admin overview, suspend with a reason dialog, reinstate, and the services toggle. Honesty rules hold: community views show insufficient data and the 'No community agents' notice, datacenter data is labelled 'not countrywide', and 'censorship' only appears in disclaimers. Found 1 high bug (/api-docs deep link) and some minor UI issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/v1/compare", "issue": "The 'countries' query param is required (422 without it). The review brief used /compare?services=wikipedia,github. The frontend always sends it, so this is fine if intended; consider defaulting or documenting it in API docs."},
+      {"endpoint": "POST /api/v1/me/agents", "issue": "The per-user daily limit (10/day) is consumed by refused attempts too: rate_limit.enforce runs before the max-3-active check, so 409 attempts burn quota."},
+      {"endpoint": "POST /api/v1/me/agents/{id}/revoke", "issue": "Revoking an agent does not exclude its past measurements, while suspending does. Likely intended, but undocumented."},
+      {"endpoint": "CORS (server.py)", "issue": "CORS_ORIGINS='*', so allow_credentials=False. This works because the frontend is same-origin through the ingress, but the playbook expects explicit origins with credentials. Set CORS_ORIGINS to the frontend origin."},
+      {"endpoint": "POST /api/v1/me/webhooks", "issue": "resolve_public() does a synchronous socket.getaddrinfo inside an async handler, which blocks the event loop. Wrap it in asyncio.to_thread like deliver() already does."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Route /api-docs", "issue": "Loading /api-docs directly (deep link, refresh, shared URL) returns the backend's {\"detail\":\"Not Found\"} JSON with HTTP 404. The Kubernetes ingress sends every path starting with '/api' to the backend on port 8001, so the React route is only reachable through client-side navigation. Rename the route (e.g. /developers or /docs-api) and update MORE_LINKS in Navbar.jsx, the footer links and any internal links.", "selector": "[data-testid='footer-link-api']", "priority": "HIGH"},
+      {"component": "Navbar mobile Sheet", "issue": "At 390px, tapping a link in the mobile menu navigates but leaves the Sheet open over the new page. The Sheet in Navbar.jsx (line ~70) is uncontrolled; make it controlled (open/onOpenChange) and close it on link click or location change.", "selector": "[data-testid='nav-mobile-menu']", "priority": "MEDIUM"},
+      {"component": "Compare page mobile", "issue": "At 390px the page scrolls horizontally (scrollWidth 405px): the control row (selects, vantage toggle, days select) does not wrap or shrink enough.", "selector": "[data-testid='compare-vantage-toggle']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "All pages (anonymous)", "issues": ["Every page load logs 2-4 '401' console errors from /api/auth/me and /api/auth/refresh for logged-out visitors. This is noise only; consider a silent /auth/me that returns 200 with {user:null}."]},
+      {"screen": "Dashboard service status", "issues": ["Each row shows two unlabelled 'Insufficient data' pills (community and datacenter) side by side, so it is unclear which is which. Add small 'Community' / 'Datacenter' labels or column headers."]},
+      {"screen": "Map datacenter side panel", "issues": ["'100% · 226 ms' wraps onto 4 lines in the narrow panel next to the country name and status pill."]},
+      {"screen": "Account webhooks", "issues": ["Webhook delete happens immediately with no confirmation, unlike agent revoke."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/e2e/test_webborders_public_e2e.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "HIGH: Rename the /api-docs frontend route; the ingress forwards any path starting with /api to the backend, so the deep link returns a backend 404.",
+    "Close the mobile nav Sheet after a link is tapped (make it controlled in Navbar.jsx).",
+    "Fix the 15px horizontal overflow on /compare at 390px.",
+    "Optional: set an explicit CORS_ORIGINS, move resolve_public to a thread, stop counting refused agent creations against the daily quota, and label the dashboard vantage pills."
+  ],
+  "critical_code_review_comments": [
+    "net_safety.resolve_public is called synchronously in the async create_webhook handler and blocks the loop during DNS resolution.",
+    "account.create_agent calls rate_limit.enforce before the active-count check, so 409s consume the 10/day quota.",
+    "TRUSTED_PROXY_HOPS=3 with TRUST_PROXY_HEADERS: X-Forwarded-For spoofing was not tested. Check that forwarded[-3] is really the client hop in this ingress chain; otherwise per-IP registration and public rate limits could be bypassed or shared.",
+    "Corroboration counts distinct owner accounts. Because registration is instant, one person with 2 accounts can mark a country 'corroborated'. Acceptable for an MVP, but worth noting in the methodology docs."
+  ],
+  "updated_files": ["/app/backend/tests/e2e/test_webborders_public_e2e.py"],
+  "success_rate": {"backend": "100% (45/45 e2e + 41/41 unit)", "frontend": "~90% (all core flows work; /api-docs deep link broken, minor mobile issues)"},
+  "test_credentials": "Admin from /app/memory/test_credentials.md works. TEST contributors created: TEST_qa_e2e1@example.org / TEST_password_123, TEST_qa_7d3c2f48@example.org / TEST_password_123, TEST_ui_69679@example.org / TEST_ui_password_1 (the last is locked out for 15 min from the brute-force test).",
+  "seed_data_creation": "Created 3 TEST_ contributor accounts and about 17 agents, all now revoked. The webhooks were deleted. The 3 community measurements submitted by test agents (DE) were deleted by agent_id. The duckduckgo and youtube pause tests were both re-enabled and all 10 services are active. No seed or production data was modified.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the e2e suite with: cd /app/backend && python -m pytest tests/e2e -n 0 -q. It registers a new uuid TEST_ user each run (registration limit is 20/hour/IP, agent creation 10/day/user). Note: the agent tests submit real community measurements; delete them afterwards by agent_id, or they will show DE as community 'available' on the map. Python urllib requests to the public URL get 403 (Cloudflare user-agent filter); use requests or curl. For Radix Select inside dialogs, do NOT use force=True on long country lists: it clicks the wrong option (picked DZ instead of DE). Retest the /api-docs rename, the mobile sheet closing, and the compare overflow."
+}

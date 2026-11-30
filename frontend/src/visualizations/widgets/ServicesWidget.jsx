@@ -4,10 +4,12 @@ import { StatusBadge } from "@/components/common/StatusBadge";
 import { useApi } from "@/hooks/useApi";
 import { formatMs } from "@/lib/status";
 
+const CellLabel = ({ children }) => <span className="wb-eyebrow text-[10px]">{children}</span>;
+
 const CommunityCell = ({ community }) => {
-  const measured = community.countries_measured;
-  if (!measured) return <StatusBadge status="insufficient_data" />;
   const { available, partial, unreachable } = community.counts;
+  const measured = available + partial + unreachable;
+  if (!measured) return <StatusBadge status="insufficient_data" />;
   return <span className="font-mono text-xs text-muted-foreground">{measured} countries · {available} ok · {partial} partial · {unreachable} down</span>;
 };
 
@@ -22,7 +24,8 @@ export const ServicesWidget = () => {
             <li key={s.slug} className="flex flex-wrap items-center justify-between gap-3 py-3">
               <Link to={`/services/${s.slug}`} className="min-w-[9rem] font-medium hover:underline" data-testid={`services-widget-${s.slug}`}>{s.name}</Link>
               <div className="flex flex-wrap items-center gap-3">
-                <CommunityCell community={s.community} />
+                <span className="flex items-center gap-1.5" data-testid={`services-widget-${s.slug}-community`}><CellLabel>Community</CellLabel><CommunityCell community={s.community} /></span>
+                <CellLabel>Datacenter</CellLabel>
                 {(s.datacenter.rows?.length ? s.datacenter.rows : [null]).slice(0, 2).map((r, i) => (
                   <span key={r?.country || i} className="flex items-center gap-1.5">
                     <StatusBadge status={r?.status || "insufficient_data"} vantage="datacenter" confidence={r?.confidence} />

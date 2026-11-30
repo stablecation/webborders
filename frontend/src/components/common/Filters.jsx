@@ -5,7 +5,7 @@ import { useT } from "@/i18n";
 
 const ALL = "__all__";
 
-export const ServiceSelect = ({ value, onChange, allowAll = true, testId = "service-select", className = "w-56", placeholder = "Service" }) => {
+export const ServiceSelect = ({ value, onChange, allowAll = true, testId = "service-select", className = "w-full sm:w-56", placeholder = "Service" }) => {
   const { data } = useApi("/v1/services");
   return (
     <Select value={value || (allowAll ? ALL : "")} onValueChange={(v) => onChange(v === ALL ? "" : v)}>
@@ -22,7 +22,7 @@ export const ServiceSelect = ({ value, onChange, allowAll = true, testId = "serv
   );
 };
 
-export const CountrySelect = ({ value, onChange, allowAll = true, testId = "country-select", className = "w-56", placeholder = "Country" }) => {
+export const CountrySelect = ({ value, onChange, allowAll = true, testId = "country-select", className = "w-full sm:w-56", placeholder = "Country" }) => {
   const { data } = useApi("/v1/countries");
   const items = [...(data?.items || [])].sort((a, b) => a.name.localeCompare(b.name));
   return (

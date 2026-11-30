@@ -40,7 +40,7 @@
 .prose-wb code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground; }
 .prose-wb pre { @apply my-4 overflow-x-auto rounded-lg border bg-muted/60 p-4 text-xs leading-6; }
 .prose-wb pre code { @apply bg-transparent p-0; }
-.prose-wb table { @apply my-4 w-full border-collapse text-sm; }
+.prose-wb table { @apply my-4 block w-full max-w-full overflow-x-auto border-collapse text-sm; }
 .prose-wb th { @apply border-b px-3 py-2 text-left font-semibold; }
 .prose-wb td { @apply border-b px-3 py-2 align-top text-muted-foreground; }
 .prose-wb blockquote { @apply my-4 border-l-2 border-primary pl-4 italic text-muted-foreground; }

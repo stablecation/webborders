@@ -1,4 +1,5 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, Globe2, LogOut, Menu, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -12,7 +13,7 @@ export const PRIMARY_LINKS = [
   ["dashboard", "/dashboard"], ["map", "/map"], ["services", "/services"], ["countries", "/countries"],
   ["history", "/history"], ["compare", "/compare"], ["alerts", "/alerts"],
 ];
-export const MORE_LINKS = [["coverage", "/coverage"], ["methodology", "/methodology"], ["api", "/api-docs"], ["roadmap", "/roadmap"], ["docs", "/docs/readme"]];
+export const MORE_LINKS = [["coverage", "/coverage"], ["methodology", "/methodology"], ["api", "/developers"], ["roadmap", "/roadmap"], ["docs", "/docs/readme"]];
 
 const linkClass = ({ isActive }) =>
   cn("rounded-md px-2.5 py-1.5 text-sm transition-colors hover:bg-accent hover:text-foreground", isActive ? "text-foreground bg-accent/70" : "text-muted-foreground");
@@ -65,9 +66,14 @@ const AccountMenu = () => {
 const MobileMenu = () => {
   const t = useT();
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
   const links = [...PRIMARY_LINKS, ...MORE_LINKS, ["contribute", "/contribute"], ...(user ? [] : [["login", "/login"], ["register", "/register"]])];
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="lg:hidden" data-testid="nav-mobile-menu" aria-label="Open menu"><Menu /></Button>
       </SheetTrigger>
@@ -75,7 +81,7 @@ const MobileMenu = () => {
         <SheetHeader><SheetTitle>WebBorders</SheetTitle></SheetHeader>
         <nav className="mt-6 flex flex-col gap-1">
           {links.map(([key, to]) => (
-            <NavLink key={key} to={to} className={linkClass} data-testid={`mobile-nav-${key}`}>{t(`nav.${key}`)}</NavLink>
+            <NavLink key={key} to={to} className={linkClass} onClick={() => setOpen(false)} data-testid={`mobile-nav-${key}`}>{t(`nav.${key}`)}</NavLink>
           ))}
         </nav>
       </SheetContent>

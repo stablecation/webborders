@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -25,10 +26,10 @@ async def my_agents(user: UserDoc = Depends(current_user)):
 @router.post("/agents", dependencies=mutating, status_code=201)
 async def create_agent(body: AgentCreate, user: UserDoc = Depends(current_user)):
     db = get_db()
-    await rate_limit.enforce(f"agent-create:{user.id}", 10, 86400, message="Agent creation limit reached for today")
     active = await db.agents.count_documents({"owner_id": user.id, "status": {"$ne": "revoked"}})
     if active >= settings.max_agents_per_user:
         raise HTTPException(status_code=409, detail=f"You can have at most {settings.max_agents_per_user} active agents. Revoke one first.")
+    await rate_limit.enforce(f"agent-create:{user.id}", 10, 86400, message="Agent creation limit reached for today")
     key, prefix, key_hash = new_agent_key()
     doc = {
         "_id": str(uuid.uuid4()), "public_id": new_public_id("ag"), "owner_id": user.id, "kind": "volunteer",
@@ -68,7 +69,7 @@ async def create_webhook(body: WebhookCreate, user: UserDoc = Depends(current_us
         raise HTTPException(status_code=400, detail=f"Unknown services: {', '.join(unknown)}")
     try:
         _, host, port, _ = check_public_url(body.url, settings.allow_http_webhooks)
-        resolve_public(host, port)
+        await asyncio.to_thread(resolve_public, host, port)
     except UnsafeURL as exc:
         raise HTTPException(status_code=400, detail=f"Webhook URL rejected: {exc}")
     if await db.webhooks.count_documents({"user_id": user.id}) >= settings.max_webhooks_per_user:

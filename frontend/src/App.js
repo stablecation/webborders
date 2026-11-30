@@ -54,7 +54,7 @@ function App() {
                   <Route path="contribute" element={<Contribute />} />
                   <Route path="coverage" element={<Coverage />} />
                   <Route path="alerts" element={<Alerts />} />
-                  <Route path="api-docs" element={<ApiDocs />} />
+                  <Route path="developers" element={<ApiDocs />} />
                   <Route path="methodology" element={<Methodology />} />
                   <Route path="roadmap" element={<Roadmap />} />
                   <Route path="docs/:name" element={<DocPage />} />

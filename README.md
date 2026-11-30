@@ -93,6 +93,8 @@ webborders-agent check --server http://localhost:8001 --allow-insecure-server
 
 ```bash
 cd backend && pytest                       # API, ingestion, validation, adapters (needs MongoDB)
+# Optional end-to-end suite against a running instance (creates TEST_ accounts there):
+E2E_BASE_URL=http://localhost:8080 E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... pytest tests/e2e
 cd agent && pytest                         # safety, checks, runner, CLI
 cd frontend && CI=true yarn test --watchAll=false
 python scripts/render_contributor_tasks.py --check

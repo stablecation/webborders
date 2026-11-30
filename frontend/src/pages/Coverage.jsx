@@ -23,7 +23,7 @@ export default function Coverage() {
         <StatCard testId="coverage-community-countries" label="Community countries" value={formatNumber(totals.community_countries)} />
         <StatCard testId="coverage-accepted" label="Accepted measurements" value={formatNumber(totals.accepted_measurements)} />
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.4fr] [&>*]:min-w-0">
         <Panel title="Coverage by country" testId="coverage-countries-panel">
           {countries.length ? (
             <ul className="divide-y text-sm">

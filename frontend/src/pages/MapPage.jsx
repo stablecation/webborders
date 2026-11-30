@@ -15,8 +15,8 @@ const CountryList = ({ countries, vantage, service }) => (
     {countries.map((c) => (
       <li key={c.country} className="flex items-center justify-between gap-3 py-2.5">
         <Link to={`/countries/${c.country}`} className="text-sm hover:underline">{c.country_name} <span className="font-mono text-xs text-muted-foreground">{c.country}</span></Link>
-        <div className="flex items-center gap-2">
-          {service && <span className="font-mono text-[11px] text-muted-foreground">{formatRatio(c.ok_ratio)} · {formatMs(c.median_ms)}</span>}
+        <div className="flex shrink-0 items-center gap-2">
+          {service && <span className="whitespace-nowrap font-mono text-[11px] text-muted-foreground">{formatRatio(c.ok_ratio)} · {formatMs(c.median_ms)}</span>}
           <StatusBadge status={c.status} confidence={c.confidence} vantage={vantage} />
         </div>
       </li>
