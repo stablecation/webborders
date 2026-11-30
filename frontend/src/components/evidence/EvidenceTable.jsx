@@ -29,7 +29,7 @@ const EvidenceDetails = ({ m }) => {
     <dl className="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
       <Detail label="Measurement" value={m.id} />
       <Detail label="Agent (pseudonymous)" value={m.agent} />
-      <Detail label="Network type" value={`${m.network_type}${m.asn ? ` · AS${m.asn}` : ""}`} />
+      <Detail label="Network type" value={m.network_type} />
       <Detail label="Agent version" value={m.agent_version} />
       <Detail label="DNS answers" value={m.dns?.addresses?.join(", ") || (m.dns?.error ? t(`reason.${m.dns.error}`) : "—")} />
       <Detail label="TCP peer" value={m.tcp?.address ? `${m.tcp.address}:${m.tcp.port}` : m.tcp?.error && t(`reason.${m.tcp.error}`)} />

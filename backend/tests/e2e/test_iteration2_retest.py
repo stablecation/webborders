@@ -19,8 +19,10 @@ TEST_PASSWORD = "TEST_password_123"
 def contributor():
     s = requests.Session()
     r = s.post(f"{BASE_URL}/api/auth/register", json={"email": TEST_EMAIL, "password": TEST_PASSWORD}, headers=WEB)
+    if r.status_code == 202:
+        r = s.post(f"{BASE_URL}/api/auth/login", json={"email": TEST_EMAIL, "password": TEST_PASSWORD}, headers=WEB)
     if r.status_code != 200:
-        pytest.skip(f"register failed {r.status_code} {r.text}")
+        pytest.skip(f"sign-up failed {r.status_code} {r.text}")
     yield s
     for a in s.get(f"{BASE_URL}/api/v1/me/agents").json().get("items", []):
         if a["status"] != "revoked":

@@ -10,7 +10,10 @@ os.environ["ADMIN_EMAIL"] = "admin@example.org"
 os.environ["ADMIN_PASSWORD"] = "pytest-admin-password"
 os.environ["REFERENCE_AGENT_ENABLED"] = "false"
 os.environ["COOKIE_SECURE"] = "false"
-os.environ["TRUST_PROXY_HEADERS"] = "false"
+os.environ["TRUSTED_PROXIES"] = ""
+os.environ["TRUSTED_PROXY_HOPS"] = "1"
+os.environ["PUBLIC_BASE_URL"] = "https://webborders.test"
+os.environ["HSTS_MAX_AGE"] = "0"
 os.environ["REGISTRATIONS_PER_IP_PER_HOUR"] = "1000"
 os.environ["CORS_ORIGINS"] = "http://localhost:3000"
 
@@ -21,6 +24,17 @@ from pymongo import MongoClient  # noqa: E402
 import server  # noqa: E402
 
 WEB = {"X-WebBorders-Client": "web"}
+PASSWORD = "correct-horse-battery"
+
+
+def sign_up(client, email=None, password=PASSWORD) -> str:
+    """Registration never signs in, so a new account logs in explicitly. Cookies live on the shared client."""
+    email = email or f"pytest-{uuid.uuid4().hex[:8]}@example.org"
+    response = client.post("/api/auth/register", json={"email": email, "password": password}, headers=WEB)
+    assert response.status_code == 202, response.text
+    response = client.post("/api/auth/login", json={"email": email, "password": password}, headers=WEB)
+    assert response.status_code == 200, response.text
+    return email
 
 
 @pytest.fixture(scope="session")
@@ -32,10 +46,8 @@ def client():
 
 @pytest.fixture
 def user_client(client):
-    """A fresh contributor session (cookies live on the shared client, so log in per test)."""
-    email = f"pytest-{uuid.uuid4().hex[:8]}@example.org"
-    response = client.post("/api/auth/register", json={"email": email, "password": "correct-horse-battery"}, headers=WEB)
-    assert response.status_code == 200, response.text
+    """A fresh contributor session."""
+    sign_up(client)
     return client
 
 

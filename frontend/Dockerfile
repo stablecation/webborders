@@ -16,5 +16,6 @@ RUN test -n "$REACT_APP_BACKEND_URL" && yarn build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx-security-headers.conf /etc/nginx/wb-security-headers.conf
 COPY --from=build /app/build /usr/share/nginx/html
 EXPOSE 8080

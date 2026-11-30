@@ -42,7 +42,6 @@ def measurement_out(doc: dict) -> dict:
         "country_name": country_name(doc["country"]),
         "vantage": doc["vantage"],
         "network_type": doc["network_type"],
-        "asn": doc.get("asn"),
         "started_at": iso(doc["started_at"]),
         "outcome": doc["outcome"],
         "failure_stage": doc.get("failure_stage"),

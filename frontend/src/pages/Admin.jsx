@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageHeader, Panel, StatCard, Loading, ErrorState } from "@/components/common/Page";
 import { VantageBadge } from "@/components/common/VantageBadge";
+import { DeploymentCheck } from "@/components/admin/DeploymentCheck";
 import { useApi } from "@/hooks/useApi";
 import { api, formatApiError } from "@/lib/api";
 import { formatNumber, timeAgo } from "@/lib/status";
@@ -121,9 +122,11 @@ export default function Admin() {
         <TabsList>
           <TabsTrigger value="agents" data-testid="admin-tab-agents">Agents</TabsTrigger>
           <TabsTrigger value="services" data-testid="admin-tab-services">Services</TabsTrigger>
+          <TabsTrigger value="deployment" data-testid="admin-tab-deployment">Deployment</TabsTrigger>
         </TabsList>
         <TabsContent value="agents" className="mt-4"><Panel title="All agents"><AgentsAdmin /></Panel></TabsContent>
         <TabsContent value="services" className="mt-4"><Panel title="Service adapters" description="Paused services are excluded from agent task lists and new submissions."><ServicesAdmin /></Panel></TabsContent>
+        <TabsContent value="deployment" className="mt-4"><Panel title="Deployment security check" description="Verifies that visitor addresses are taken from your reverse proxy and cannot be forged. Nothing shown here is stored."><DeploymentCheck /></Panel></TabsContent>
       </Tabs>
     </div>
   );

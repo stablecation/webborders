@@ -2,16 +2,19 @@ import re
 from collections import Counter
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 
 from webborders.adapters.registry import get_adapters
+from webborders.config import settings
 from webborders.database import get_db
 from webborders.deps import require_admin, require_web_client
 from webborders.models import AgentDoc, ServiceToggleIn, SuspendIn
+from webborders.security import request_client, server_rewrote_peer
 from webborders.timeutil import iso, utcnow
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 mutating = [Depends(require_web_client)]
+SPOOF_PROBE_ADDRESS = "203.0.113.250"  # TEST-NET-3: never a real client, so seeing it means a forged header was believed
 
 
 @router.get("/overview")
@@ -27,6 +30,36 @@ async def overview():
         "measurements": await db.measurements.count_documents({}),
         "excluded_measurements": await db.measurements.count_documents({"excluded": True}),
         "alert_events": await db.alert_events.count_documents({}),
+    }
+
+
+@router.get("/deployment-check")
+async def deployment_check(request: Request):
+    """How this request's client address was resolved, so operators can verify their proxy topology."""
+    client = request_client(request)
+    forwarded = [entry.strip() for entry in ",".join(request.headers.getlist("x-forwarded-for")).split(",") if entry.strip()]
+    rewritten = server_rewrote_peer(request)
+    notes = settings.deployment_notes()
+    if rewritten:
+        notes.append("The ASGI server replaced the connecting address from forwarded headers before WebBorders could check it "
+                     "against TRUSTED_PROXIES. Such requests are not attributed to any address and share one rate-limit identity. "
+                     "Start uvicorn with --no-proxy-headers so that only WebBorders interprets forwarded headers.")
+    return {
+        "client": {
+            "resolved": client.ip, "source": client.source, "reason": client.reason,
+            "peer": request.client.host if request.client and not rewritten else None, "forwarded_for": forwarded,
+            "server_rewrote_peer": rewritten,
+            "probe_address": SPOOF_PROBE_ADDRESS, "spoofable": client.ip == SPOOF_PROBE_ADDRESS,
+        },
+        "config": {
+            "trusted_proxies": [str(network) for network in settings.trusted_proxies],
+            "trusted_proxy_hops": settings.trusted_proxy_hops,
+            "public_base_url": settings.public_base_url or None,
+            "cookie_secure": settings.cookie_secure,
+            "hsts_max_age": settings.hsts_max_age,
+            "cors_origins": settings.cors_origins,
+        },
+        "notes": notes,
     }
 
 

@@ -1,12 +1,13 @@
 import jwt
 from fastapi import Depends, HTTPException, Request
 
+from webborders import sessions
 from webborders.database import get_db
-from webborders.models import AgentDoc, UserDoc
+from webborders.models import AgentDoc, SessionDoc, UserDoc
 from webborders.security import decode_token, keys_match, parse_agent_key
 
 
-def _session_token(request: Request) -> str | None:
+def session_token(request: Request) -> str | None:
     token = request.cookies.get("access_token")
     if token:
         return token
@@ -16,20 +17,29 @@ def _session_token(request: Request) -> str | None:
     return None
 
 
-async def current_user(request: Request) -> UserDoc:
-    token = _session_token(request)
-    if not token:
-        raise HTTPException(status_code=401, detail="Not authenticated")
+async def authenticate(token: str, kind: str) -> tuple[UserDoc, SessionDoc]:
+    """A valid signature is not enough: the session behind the token must still be active."""
     try:
-        payload = decode_token(token, "access")
+        payload = decode_token(token, kind)
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Session expired")
     except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Invalid session")
-    doc = await get_db().users.find_one({"_id": payload["sub"]})
+    session = await sessions.get_active(payload["sid"], payload["sub"])
+    if session is None:
+        raise HTTPException(status_code=401, detail="Session expired")
+    doc = await get_db().users.find_one({"_id": session.user_id})
     if not doc:
-        raise HTTPException(status_code=401, detail="User not found")
-    return UserDoc.from_mongo(doc)
+        raise HTTPException(status_code=401, detail="Invalid session")
+    return UserDoc.from_mongo(doc), session
+
+
+async def current_user(request: Request) -> UserDoc:
+    token = session_token(request)
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    user, _ = await authenticate(token, "access")
+    return user
 
 
 async def require_admin(user: UserDoc = Depends(current_user)) -> UserDoc:

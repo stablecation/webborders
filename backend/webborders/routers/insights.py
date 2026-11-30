@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Literal, Optional
 from xml.sax.saxutils import escape
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 
 from webborders import METHODOLOGY_VERSION, __version__, aggregation, reference_agent
@@ -178,11 +178,12 @@ async def list_alerts(
 
 
 @router.get("/alerts/rss", response_class=Response)
-async def alerts_rss(request: Request):
+async def alerts_rss():
+    """Links use the operator-configured origin only; Host and X-Forwarded-* headers are never trusted."""
+    base = settings.public_base_url
+    if not base:
+        raise HTTPException(status_code=503, detail="The RSS feed is disabled until the operator sets PUBLIC_BASE_URL")
     events = await get_db().alert_events.find({}).sort("observed_at", -1).limit(50).to_list(50)
-    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
-    host = request.headers.get("x-forwarded-host", request.headers.get("host", "localhost"))
-    base = f"{proto}://{host}"
     items = []
     for e in events:
         title = f"{e['service_name']} in {e['country_name']} ({e['vantage']}): {e['from_status']} → {e['to_status']}"

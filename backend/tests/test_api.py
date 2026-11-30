@@ -89,14 +89,14 @@ def test_account_rules(client, user_client):
 
 def test_admin_can_suspend_and_reinstate(client, agent_key):
     public_id = client.get("/api/v1/me/agents").json()["items"][0]["public_id"]
-    client.post("/api/auth/logout")
+    client.post("/api/auth/logout", headers=WEB)
     login = client.post("/api/auth/login", json={"email": "admin@example.org", "password": "pytest-admin-password"}, headers=WEB)
     assert login.status_code == 200 and login.json()["role"] == "admin"
     assert client.post(f"/api/v1/admin/agents/{public_id}/suspend", json={"reason": "test"}, headers=WEB).status_code == 200
     assert client.get("/api/v1/agent/tasks", headers={"Authorization": f"Bearer {agent_key}"}).status_code == 403
     assert client.post(f"/api/v1/admin/agents/{public_id}/reinstate", headers=WEB).status_code == 200
     assert client.get("/api/v1/agent/tasks", headers={"Authorization": f"Bearer {agent_key}"}).status_code == 200
-    client.post("/api/auth/logout")
+    client.post("/api/auth/logout", headers=WEB)
 
 
 def test_login_lockout_and_errors(client):

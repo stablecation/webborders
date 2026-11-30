@@ -80,6 +80,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python scripts/render_contributor_tasks.py --check
+      - name: No credentials or private environment files in the repository
+        run: python scripts/check_secrets.py
 
   docker:
     runs-on: ubuntu-latest
@@ -98,5 +100,15 @@ jobs:
           docker compose logs
           exit 1
       - run: curl -fsS http://localhost:8080/ | grep -q "<div id=\"root\">"
+      - name: Security headers on the page and the API
+        run: |
+          page=$(curl -fsSI http://localhost:8080/)
+          api=$(curl -fsSI -X GET http://localhost:8080/api/v1/health)
+          for header in content-security-policy x-content-type-options referrer-policy x-frame-options; do
+            echo "$page" | grep -qi "^$header:" || { echo "page is missing $header"; exit 1; }
+            echo "$api" | grep -qi "^$header:" || { echo "API is missing $header"; exit 1; }
+          done
+          curl -fsS http://localhost:8080/ | grep -q 'http-equiv="Content-Security-Policy"'
+          curl -fsSI -H "X-Forwarded-Proto: https" http://localhost:8080/ | grep -qi "^strict-transport-security:"
       - if: always()
         run: docker compose down -v

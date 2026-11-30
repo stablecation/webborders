@@ -79,7 +79,6 @@ async def ingest(agent: AgentDoc, submission: SubmissionIn) -> dict:
             "country": agent.country,
             "network_type": agent.network_type,
             "vantage": agent.vantage,
-            "asn": agent.asn,
             "agent_version": submission.agent_version,
             "started_at": started_at,
             "received_at": now,

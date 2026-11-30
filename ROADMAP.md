@@ -20,6 +20,7 @@ Milestones describe intent, not dated commitments. Scoped, claimable work items 
 ## M2 · Trust and verification (next)
 
 - Optional offline GeoIP/ASN verification of declared agent locations
+- Email ownership verification for new accounts (closes the remaining way to infer whether an address is registered)
 - Corroboration that requires network diversity (distinct ASNs), not just distinct accounts
 - Signed agent releases and reproducible container images
 - Webhook retries with exponential backoff

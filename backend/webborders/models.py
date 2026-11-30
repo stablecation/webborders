@@ -50,6 +50,13 @@ class UserDoc(BaseDocument):
         return {"id": self.id, "email": self.email, "role": self.role, "created_at": iso(self.created_at)}
 
 
+class SessionDoc(BaseDocument):
+    user_id: str
+    created_at: datetime
+    expires_at: datetime
+    revoked_at: Optional[datetime] = None
+
+
 def _round_hour(value: Optional[datetime]) -> Optional[str]:
     if value is None:
         return None

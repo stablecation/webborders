@@ -81,7 +81,7 @@ const CreateAgentDialog = ({ open, setOpen, onCreated }) => {
             </Select>
             {form.network_type === "datacenter" && <p className="text-xs text-amber-600">Datacenter agents are reported in the separate datacenter layer.</p>}
           </div>
-          <div className="space-y-2"><Label htmlFor="agent-asn">ASN (optional)</Label><Input id="agent-asn" inputMode="numeric" pattern="[0-9]*" placeholder="e.g. 3320" value={form.asn} onChange={(e) => setForm({ ...form, asn: e.target.value })} data-testid="agent-asn-input" /><p className="text-xs text-muted-foreground">Your provider's autonomous system number, shown with evidence. Leave empty if unsure.</p></div>
+          <div className="space-y-2"><Label htmlFor="agent-asn">ASN (optional)</Label><Input id="agent-asn" inputMode="numeric" pattern="[0-9]*" placeholder="e.g. 3320" value={form.asn} onChange={(e) => setForm({ ...form, asn: e.target.value })} data-testid="agent-asn-input" /><p className="text-xs text-muted-foreground">Your provider's autonomous system number. It stays private: only you and this instance's administrators can see it. Leave empty if unsure.</p></div>
           {error && <p role="alert" className="text-sm text-rose-600 dark:text-rose-400" data-testid="create-agent-error">{error}</p>}
           <DialogFooter><Button type="submit" disabled={busy} data-testid="create-agent-submit">{busy ? "Creating…" : "Create key"}</Button></DialogFooter>
         </form>

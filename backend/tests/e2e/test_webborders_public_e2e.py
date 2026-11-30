@@ -29,7 +29,7 @@ def _login(email, password):
 def contributor():
     s = requests.Session()
     r = s.post(f"{BASE_URL}/api/auth/register", json={"email": TEST_EMAIL, "password": TEST_PASSWORD}, headers=WEB)
-    if r.status_code == 409:
+    if r.status_code == 202:
         s, r = _login(TEST_EMAIL, TEST_PASSWORD)
     if r.status_code != 200:
         pytest.skip(f"contributor auth failed {r.status_code} {r.text}")
@@ -132,7 +132,7 @@ class TestAuth:
         me = contributor.get(f"{BASE_URL}/api/auth/me").json()
         assert me["email"] == TEST_EMAIL.lower() and me["role"] == "contributor"
         s, _ = _login(TEST_EMAIL, TEST_PASSWORD)
-        assert s.post(f"{BASE_URL}/api/auth/logout").status_code == 200
+        assert s.post(f"{BASE_URL}/api/auth/logout", headers=WEB).status_code == 200
         assert s.get(f"{BASE_URL}/api/auth/me").status_code == 401
 
     def test_contributor_denied_admin(self, contributor):

@@ -4,6 +4,7 @@ from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 from pymongo import ASCENDING, DESCENDING, IndexModel
 
 from webborders.config import settings
+from webborders.timeutil import utcnow
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +18,10 @@ state = _State()
 
 INDEXES: dict[str, list[IndexModel]] = {
     "users": [IndexModel([("email", ASCENDING)], name="email_unique", unique=True)],
+    "sessions": [
+        IndexModel([("expires_at", ASCENDING)], name="ttl", expireAfterSeconds=0),
+        IndexModel([("user_id", ASCENDING)], name="user"),
+    ],
     "login_attempts": [IndexModel([("expires_at", ASCENDING)], name="ttl", expireAfterSeconds=0)],
     "rate_limits": [IndexModel([("expires_at", ASCENDING)], name="ttl", expireAfterSeconds=0)],
     "agents": [
@@ -86,10 +91,29 @@ async def ensure_indexes() -> None:
                 logger.error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
 
 
+async def strip_measurement_asn() -> int:
+    """Earlier versions copied the agent's ASN into each measurement. It belongs on the agent record only."""
+    result = await state.db.measurements.update_many({"asn": {"$exists": True}}, {"$unset": {"asn": ""}})
+    return result.modified_count
+
+
+async def migrate() -> None:
+    """One-off data fixes for records written by earlier versions. Each runs once per database."""
+    marker = {"_id": "measurements-without-asn"}
+    try:
+        if await state.db.migrations.find_one(marker) is None:
+            modified = await strip_measurement_asn()
+            await state.db.migrations.update_one(marker, {"$set": {"applied_at": utcnow(), "modified": modified}}, upsert=True)
+            logger.info("Removed the legacy asn field from %d measurement records", modified)
+    except Exception as exc:  # retried on the next start
+        logger.error("migrate(%s): %s", marker["_id"], exc)
+
+
 async def connect() -> None:
     state.client = AsyncIOMotorClient(settings.mongo_url, tz_aware=True)
     state.db = state.client[settings.db_name]
     await ensure_indexes()
+    await migrate()
 
 
 async def close() -> None:

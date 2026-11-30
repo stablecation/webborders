@@ -28,8 +28,10 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       CORS_ORIGINS: ${PUBLIC_URL:-http://localhost:8080}
+      PUBLIC_BASE_URL: ${PUBLIC_URL:-http://localhost:8080}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
-      TRUST_PROXY_HEADERS: "true"
+      # Only the bundled nginx (fixed address below) may supply X-Forwarded-For.
+      TRUSTED_PROXIES: ${PROXY_ADDRESS:-172.28.0.250}
       TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
       REFERENCE_AGENT_ENABLED: ${REFERENCE_AGENT_ENABLED:-true}
       REFERENCE_AGENT_INTERVAL_SECONDS: ${REFERENCE_AGENT_INTERVAL_SECONDS:-900}
@@ -49,6 +51,9 @@ services:
       - backend
     ports:
       - "${HTTP_PORT:-8080}:8080"
+    networks:
+      default:
+        ipv4_address: ${PROXY_ADDRESS:-172.28.0.250}
 
   agent:
     profiles: ["agent"]
@@ -61,6 +66,12 @@ services:
       WEBBORDERS_SERVER: http://backend:8001
       WEBBORDERS_ALLOW_INSECURE_SERVER: "true"
       WEBBORDERS_AGENT_KEY: ${WEBBORDERS_AGENT_KEY:-}
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${NETWORK_SUBNET:-172.28.0.0/24}
 
 volumes:
   mongo-data:

@@ -25,7 +25,7 @@ Public `GET` requests are rate limited per client (`PUBLIC_API_RATE_LIMIT_PER_MI
 | `GET /countries/{code}` | Per-service status in one country | – |
 | `GET /coverage` | Agent coverage by country and network type (pseudonymous) | – |
 | `GET /alerts` | Public alert feed | `service`, `country`, `limit` |
-| `GET /alerts/rss` | Alert feed as RSS 2.0 | – |
+| `GET /alerts/rss` | Alert feed as RSS 2.0. Links use the operator's `PUBLIC_BASE_URL`; `503` if it is not configured | – |
 | `GET /methodology` | Thresholds, validators and wording in machine-readable form | – |
 | `GET /data-quality` | Accepted/rejected counts and rejection reasons per day | `days` |
 | `GET /export/formats` | Available export formats | – |
@@ -108,16 +108,24 @@ Errors: `401` invalid key, `403` revoked or suspended agent, `413` body too larg
 
 ## Session endpoints (`/api/auth`)
 
-Browser clients only. Cookie-based; state-changing requests must send `X-WebBorders-Client: web`.
+Browser clients only. Cookie-based; every `POST` must send `X-WebBorders-Client: web` (otherwise `403`).
 
-`POST /register` `{email, password}` · `POST /login` · `POST /logout` · `POST /refresh` · `GET /me`
+| Method & path | Behaviour |
+| --- | --- |
+| `POST /register` `{email, password}` | Always `202` with the same body, whether or not the address is already registered. Does not sign in; call `/login` next. |
+| `POST /login` `{email, password}` | `200` and session cookies, or the same `401` for an unknown address and a wrong password. `429` after repeated failures. |
+| `POST /logout` | Revokes the session on the server; its tokens are rejected from then on. |
+| `POST /refresh` | New cookies for the same session while it is active. |
+| `GET /me` | The signed-in account. |
+
+Sessions end after 7 days without use and at most 30 days after sign-in.
 
 ## Contributor endpoints (`/api/v1/me`, signed in)
 
 | Method & path | Description |
 | --- | --- |
 | `GET /agents` | Your agents (with private label, ASN, key hint) |
-| `POST /agents` | `{label, country, network_type, asn?}` → returns the key once |
+| `POST /agents` | `{label, country, network_type, asn?}` → returns the key once. The ASN stays private and is never published |
 | `POST /agents/{public_id}/revoke` | Revoke immediately; accepted measurements stay in the dataset (admins suspend an agent to exclude them) |
 | `GET /webhooks` | Your webhooks |
 | `POST /webhooks` | `{url, description?, service_slugs[], countries[], vantages[]}` → returns the signing secret once |
@@ -127,7 +135,7 @@ Browser clients only. Cookie-based; state-changing requests must send `X-WebBord
 
 ## Admin endpoints (`/api/v1/admin`, instance owner)
 
-`GET /overview` · `GET /agents` · `POST /agents/{public_id}/suspend` `{reason}` · `POST /agents/{public_id}/reinstate` · `GET /services` · `POST /services/{slug}/active` `{active}`
+`GET /overview` · `GET /deployment-check` (how the caller's address was resolved from the proxy chain, plus configuration notes) · `GET /agents` · `POST /agents/{public_id}/suspend` `{reason}` · `POST /agents/{public_id}/reinstate` · `GET /services` · `POST /services/{slug}/active` `{active}`
 
 ## Webhook payload
 

@@ -137,6 +137,12 @@ let webpackConfig = {
       if (emergentOverlay) {
         webpackConfig.plugins.push(emergentOverlay.webpackPlugin);
       }
+
+      // Production builds embed a Content-Security-Policy; the dev server stays unrestricted for its tooling.
+      if (!isDevServer) {
+        const { CspHtmlPlugin } = require("./plugins/csp/csp-html-plugin");
+        webpackConfig.plugins.push(new CspHtmlPlugin({ apiUrl: process.env.REACT_APP_BACKEND_URL }));
+      }
       return webpackConfig;
     },
   },

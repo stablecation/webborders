@@ -1,7 +1,55 @@
+import ipaddress
 import os
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+_HOSTNAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?$")
+
+
+def parse_trusted_proxies(raw: str) -> tuple:
+    """Addresses or CIDR ranges of the reverse proxies that may supply X-Forwarded-For."""
+    networks = []
+    for item in (part.strip() for part in (raw or "").split(",")):
+        if not item:
+            continue
+        try:
+            network = ipaddress.ip_network(item, strict=False)
+        except ValueError:
+            raise ValueError(f"TRUSTED_PROXIES: {item!r} is not an IP address or CIDR range") from None
+        if network.prefixlen < (8 if network.version == 4 else 16):
+            raise ValueError(f"TRUSTED_PROXIES: {item!r} is too broad; list only your own reverse proxies")
+        networks.append(network)
+    return tuple(networks)
+
+
+def parse_public_base_url(raw: str) -> str:
+    """Canonical public origin (scheme://host[:port]) for absolute links. Never derived from request headers."""
+    raw = raw or ""
+    if not raw.strip():
+        return ""
+    error = ValueError("PUBLIC_BASE_URL must be an origin such as https://example.org (no path, query or credentials)")
+    raw = raw.strip()
+    if any(ch.isspace() or ord(ch) < 32 for ch in raw):
+        raise error
+    try:
+        parts = urlsplit(raw)
+        port = parts.port
+    except ValueError:
+        raise error from None
+    host = (parts.hostname or "").lower()
+    if parts.scheme not in ("http", "https") or parts.username or parts.password or parts.query or parts.fragment or parts.path not in ("", "/"):
+        raise error
+    if ":" in host:
+        try:
+            ipaddress.IPv6Address(host)
+        except ValueError:
+            raise error from None
+        host = f"[{host}]"
+    elif not _HOSTNAME_RE.match(host):
+        raise error
+    return f"{parts.scheme}://{host}" + (f":{port}" if port else "")
 
 
 def _bool(name: str, default: bool) -> bool:
@@ -28,8 +76,13 @@ class Settings:
         self.admin_password = os.environ.get("ADMIN_PASSWORD", "")
         self.cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
         self.cookie_secure = _bool("COOKIE_SECURE", True)
-        self.trust_proxy_headers = _bool("TRUST_PROXY_HEADERS", False)
-        self.trusted_proxy_hops = max(1, _int("TRUSTED_PROXY_HOPS", 1))
+        self.trusted_proxies = parse_trusted_proxies(os.environ.get("TRUSTED_PROXIES", ""))
+        self.trusted_proxy_hops = _int("TRUSTED_PROXY_HOPS", 1)
+        if self.trusted_proxy_hops < 1:
+            raise ValueError("TRUSTED_PROXY_HOPS must be at least 1")
+        self.public_base_url = parse_public_base_url(os.environ.get("PUBLIC_BASE_URL", ""))
+        self.hsts_max_age = max(0, _int("HSTS_MAX_AGE", 31536000 if self.cookie_secure else 0))
+        self.hsts_include_subdomains = _bool("HSTS_INCLUDE_SUBDOMAINS", False)
 
         self.reference_agent_enabled = _bool("REFERENCE_AGENT_ENABLED", False)
         self.reference_agent_interval = max(300, _int("REFERENCE_AGENT_INTERVAL_SECONDS", 900))
@@ -56,6 +109,22 @@ class Settings:
         self.allow_http_webhooks = _bool("ALLOW_HTTP_WEBHOOKS", False)
         self.data_license = os.environ.get("DATA_LICENSE", "CC-BY-4.0")
         self.docs_root = Path(os.environ.get("DOCS_ROOT", str(REPO_ROOT)))
+
+    def deployment_notes(self) -> list[str]:
+        """Configuration states an operator should know about. Logged at start-up and shown to admins."""
+        notes = []
+        if not self.trusted_proxies:
+            if _bool("TRUST_PROXY_HEADERS", False):
+                notes.append("TRUST_PROXY_HEADERS is no longer supported and is ignored. List your reverse proxies in TRUSTED_PROXIES.")
+            notes.append("TRUSTED_PROXIES is empty: X-Forwarded-For is ignored and rate limits use the connecting address. "
+                         "Behind a reverse proxy this puts all visitors in one rate-limit bucket.")
+        if not self.public_base_url:
+            notes.append("PUBLIC_BASE_URL is not set: the RSS alert feed is disabled.")
+        if not self.cookie_secure:
+            notes.append("COOKIE_SECURE is false: session cookies are also sent over plain HTTP. Use this only for local development.")
+        elif self.hsts_max_age == 0:
+            notes.append("HSTS_MAX_AGE is 0: Strict-Transport-Security is not sent.")
+        return notes
 
 
 settings = Settings()

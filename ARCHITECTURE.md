@@ -34,15 +34,18 @@ All HTTP routes live under `/api`. Public read endpoints are under `/api/v1`, ag
 | `alerts.py` | Detects status transitions per service × country × vantage, stores public events, dispatches webhooks. |
 | `exports/` | Export format plugins (`json`, `csv`). |
 | `reference_agent.py` | Optional in-process agent that reuses the real agent package. Leader-locked so multiple workers do not double-measure. |
-| `security.py`, `deps.py`, `rate_limit.py`, `net_safety.py` | Passwords, JWT, agent keys, IP hashing, auth dependencies, Mongo-backed rate limiting, SSRF-safe outbound HTTP. |
+| `security.py`, `deps.py`, `rate_limit.py`, `net_safety.py` | Passwords, session tokens, agent keys, client-address resolution behind trusted proxies, IP hashing, auth dependencies, Mongo-backed rate limiting, SSRF-safe outbound HTTP. |
+| `sessions.py` | Server-side sessions: creation, sliding and absolute expiry, revocation on logout. |
+| `http_security.py` | Browser security headers for every backend response. |
 
 ## Data model (MongoDB collections)
 
 | Collection | Key fields | Notes |
 | --- | --- | --- |
 | `users` | `email` (unique), `password_hash`, `role` (`contributor`/`admin`), `status` | Admin only from `ADMIN_EMAIL`. |
-| `agents` | `public_id`, `owner_id`, `kind` (`volunteer`/`reference`), `country`, `network_type`, `vantage` (`community`/`datacenter`), `asn`, `key_prefix`, `key_hash`, `status`, `trust`, counters | Key stored as SHA-256 only. |
-| `measurements` | `agent_id`, `client_measurement_id` (unique per agent), `service_slug`, `target_id`, `country`, `vantage`, `network_type`, `started_at`, `received_at`, `outcome`, `stage`, `reason`, `dns`/`tcp`/`tls`/`http` evidence, `flags`, `excluded` | No IP address of the submitter. |
+| `sessions` | `user_id`, `created_at`, `expires_at` (TTL), `revoked_at` | One per sign-in. Tokens are valid only while their session is. |
+| `agents` | `public_id`, `owner_id`, `kind` (`volunteer`/`reference`), `country`, `network_type`, `vantage` (`community`/`datacenter`), `asn`, `key_prefix`, `key_hash`, `status`, `trust`, counters | Key stored as SHA-256 only. `asn` is private to the owner and admins. |
+| `measurements` | `agent_id`, `client_measurement_id` (unique per agent), `service_slug`, `target_id`, `country`, `vantage`, `network_type`, `started_at`, `received_at`, `outcome`, `stage`, `reason`, `dns`/`tcp`/`tls`/`http` evidence, `flags`, `excluded` | No IP address or ASN of the submitter. |
 | `services` | `slug`, `active`, `retired` | Mirrors adapters; admins can pause. |
 | `status_snapshots` | `service_slug`, `country`, `vantage`, `status` | Last known status, used to detect transitions. |
 | `alert_events` | `service_slug`, `country`, `vantage`, `from_status`, `to_status`, `confidence`, counts, `observation`, `disclaimer` | Public feed. |
@@ -50,6 +53,7 @@ All HTTP routes live under `/api`. Public read endpoints are under `/api/v1`, ag
 | `ingest_stats` | per-day accepted/rejected/flag counters | Data-quality page. |
 | `rate_limits`, `login_attempts` | TTL-expiring counters | Keys are hashed. |
 | `locks` | leader lock for the reference agent | |
+| `migrations` | markers of one-off data fixes that have run | |
 
 ## Measurement lifecycle
 

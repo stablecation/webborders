@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,9 +31,14 @@ const useAuthForm = (action) => {
     setBusy(true);
     setError("");
     try {
-      await action(...args);
+      const account = await action(...args);
       const next = params.get("next");
-      navigate(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+      if (!account) {
+        navigate(`/login${safeNext ? `?next=${encodeURIComponent(safeNext)}` : ""}`, { state: { registered: true, email: args[0] } });
+        return;
+      }
+      navigate(safeNext || "/account");
     } catch (e) {
       setError(formatApiError(e));
     } finally {
@@ -45,12 +50,14 @@ const useAuthForm = (action) => {
 
 export function Login() {
   const { login } = useAuth();
-  const [email, setEmail] = useState("");
+  const { state } = useLocation();
+  const [email, setEmail] = useState(state?.email || "");
   const [password, setPassword] = useState("");
   const { error, busy, submit } = useAuthForm(login);
   return (
     <AuthShell title="Log in" subtitle="Manage your agents and alert webhooks." footer={<>New here? <Link className="wb-link" to="/register" data-testid="login-register-link">Create a contributor account</Link></>}>
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); submit(email, password); }}>
+        {state?.registered && <p role="status" className="rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground" data-testid="login-registration-notice">We received your registration. If this address was not registered before, your account is ready: log in with the password you just chose. If you already had an account, use your existing password.</p>}
         <div className="space-y-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} data-testid="login-email-input" /></div>
         <div className="space-y-2"><Label htmlFor="password">Password</Label><Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} data-testid="login-password-input" /></div>
         {error && <p role="alert" className="text-sm text-rose-600 dark:text-rose-400" data-testid="login-error">{error}</p>}
