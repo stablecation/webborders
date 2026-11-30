@@ -1,0 +1,186 @@
+{
+  "project_name": "WebBorders",
+  "tagline": "One internet. Different experiences. Know the difference.",
+  "theme": {
+    "default_theme": "dark",
+    "support_light_toggle": true,
+    "dark_palette": {
+      "background": "#070C16",
+      "surface_base": "#0B132B",
+      "surface_card": "#101D3F",
+      "surface_elevated": "#172A54",
+      "surface_border": "#1E3A6E",
+      "border_subtle": "rgba(255, 255, 255, 0.08)",
+      "text_primary": "#F1F5F9",
+      "text_secondary": "#94A3B8",
+      "text_muted": "#64748B",
+      "accent_primary": "#38BDF8",
+      "accent_hover": "#0284C7"
+    },
+    "light_palette": {
+      "background": "#F8FAFC",
+      "surface_base": "#FFFFFF",
+      "surface_card": "#F1F5F9",
+      "surface_elevated": "#E2E8F0",
+      "surface_border": "#CBD5E1",
+      "border_subtle": "rgba(15, 23, 42, 0.08)",
+      "text_primary": "#0F172A",
+      "text_secondary": "#475569",
+      "text_muted": "#64748B",
+      "accent_primary": "#0284C7",
+      "accent_hover": "#0369A1"
+    },
+    "status_tokens": {
+      "confirmed_available": {
+        "label": "Confirmed Available",
+        "color": "#10B981",
+        "bg_dark": "rgba(16, 185, 129, 0.12)",
+        "border_dark": "rgba(16, 185, 129, 0.35)",
+        "badge_class": "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
+        "hex": "#10B981",
+        "description": "All protocol stages (DNS, TCP, TLS, HTTP 2xx/3xx) succeeded with valid payload."
+      },
+      "partial_functionality": {
+        "label": "Partial Functionality",
+        "color": "#F59E0B",
+        "bg_dark": "rgba(245, 158, 11, 0.12)",
+        "border_dark": "rgba(245, 158, 11, 0.35)",
+        "badge_class": "bg-amber-500/15 text-amber-400 border border-amber-500/30",
+        "hex": "#F59E0B",
+        "description": "Severe latency, CDN edge degradation, SSL protocol negotiation drop, or HTTP 4xx/5xx anomalies."
+      },
+      "unreachable": {
+        "label": "Unreachable / Impeded",
+        "color": "#EF4444",
+        "bg_dark": "rgba(239, 68, 68, 0.12)",
+        "border_dark": "rgba(239, 68, 68, 0.35)",
+        "badge_class": "bg-rose-500/15 text-rose-400 border border-rose-500/30",
+        "hex": "#EF4444",
+        "description": "Failed at DNS poisoning/NXDOMAIN, TCP reset (RST), TLS handshake timeout, or connection dropped."
+      },
+      "insufficient_data": {
+        "label": "Insufficient Data",
+        "color": "#64748B",
+        "bg_dark": "rgba(100, 116, 139, 0.15)",
+        "border_dark": "rgba(100, 116, 139, 0.3)",
+        "badge_class": "bg-slate-700/30 text-slate-400 border border-slate-600/30",
+        "hex": "#64748B",
+        "map_pattern": "diagonal_hatch_slate",
+        "description": "No verified community agents have submitted telemetry within the sliding 24h window. Strictly distinguished from unreachable."
+      }
+    },
+    "agent_type_badges": {
+      "datacenter": {
+        "label": "Datacenter Reference",
+        "color_class": "bg-sky-500/15 text-sky-400 border border-sky-500/30",
+        "description": "Baseline reference agent in tier-1 cloud (AWS/GCP/Hetzner). Not reflective of residential last-mile."
+      },
+      "residential": {
+        "label": "Community Residential",
+        "color_class": "bg-violet-500/15 text-violet-400 border border-violet-500/30",
+        "description": "Volunteer-run agent behind consumer ISP / mobile ASN."
+      }
+    }
+  },
+  "typography": {
+    "font_family_primary": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "font_family_display": "'Plus Jakarta Sans', Inter, -apple-system, sans-serif",
+    "font_family_mono": "'JetBrains Mono', 'Fira Code', 'Roboto Mono', monospace",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-100",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-100",
+      "h3": "text-xl sm:text-2xl font-semibold text-slate-200",
+      "h4": "text-lg sm:text-xl font-medium text-slate-200",
+      "body": "text-sm sm:text-base text-slate-300 leading-relaxed",
+      "caption": "text-xs font-mono uppercase tracking-widest text-slate-400",
+      "metric_number": "font-mono font-bold text-2xl sm:text-3xl text-sky-400 tracking-tight"
+    }
+  },
+  "images": [
+    {
+      "category": "infrastructure_hero",
+      "description": "High-density server racks and optical cables in deep navy glowing data center for hero visuals and methodology headers",
+      "image_url": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxuZXR3b3JrJTIwc2VydmVyJTIwZGF0YWNlbnRlciUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzk1MDEzNDg5fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "community_contribute_agent",
+      "description": "High-speed network patch cables representing volunteer monitoring agent telemetry streams",
+      "image_url": "https://images.unsplash.com/photo-1683322499436-f4383dd59f5a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxuZXR3b3JrJTIwc2VydmVyJTIwZGF0YWNlbnRlciUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzk1MDEzNDg5fDA&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "category": "hardware_rack_enterprise",
+      "description": "Modern server rack blade with blue LED lighting indicating active nodes and telemetry verification",
+      "image_url": "https://images.pexels.com/photos/37730211/pexels-photo-37730211.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ],
+  "layout_and_grids": {
+    "dashboard_mode": "High Density Grid (Mode B) with 12-column responsive layout",
+    "container_max_width": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "navigation_bar": "Fixed top z-50 backdrop-blur-xl bg-[#070C16]/85 border-b border-slate-800/80 px-6 py-3.5 flex items-center justify-between",
+    "footer": "border-t border-slate-800/80 bg-[#050811] py-14 px-6 text-slate-400"
+  },
+  "interactive_map_guidelines": {
+    "engine": "Interactive SVG / Canvas world map projection with country choropleth or MapLibre GL fallback",
+    "states": {
+      "confirmed_available": "#10B981",
+      "partial_functionality": "#F59E0B",
+      "unreachable": "#EF4444",
+      "insufficient_data": "repeating-linear-gradient(45deg, #1E293B, #1E293B 4px, #334155 4px, #334155 8px)"
+    },
+    "tooltip": "Hover card showing Country name, ISO alpha-2, Service availability %, Median RTT (ms), Active probes (Community vs Datacenter), and status badge"
+  },
+  "testing_requirements": {
+    "mandatory_data_testid": true,
+    "pattern": "data-testid=\"[action-or-entity]-[role-or-name]\"",
+    "key_testids": [
+      "nav-brand-logo",
+      "nav-link-dashboard",
+      "nav-link-map",
+      "nav-link-services",
+      "nav-link-compare",
+      "nav-link-history",
+      "nav-link-contribute",
+      "nav-link-api-docs",
+      "nav-link-methodology",
+      "nav-link-roadmap",
+      "nav-link-login",
+      "nav-link-register",
+      "theme-toggle-button",
+      "service-search-input",
+      "service-category-filter",
+      "global-map-container",
+      "map-country-tooltip",
+      "evidence-table-container",
+      "evidence-stage-dns",
+      "evidence-stage-tcp",
+      "evidence-stage-tls",
+      "evidence-stage-http",
+      "agent-install-command-copy",
+      "create-agent-key-button",
+      "revoke-agent-key-button",
+      "webhook-subscribe-button",
+      "export-json-button",
+      "export-csv-button",
+      "compare-service-select-a",
+      "compare-service-select-b",
+      "compare-region-select"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow JavaScript (.js / .jsx) syntax as the project is configured with React 19 and CRA.",
+    "Do NOT use pure #000000 or grey-on-grey. Use deep navy #070C16, slate borders (#1E293B to #1E3A6E), and vibrant status accents.",
+    "NEVER display fake random statistics. Always show 'Insufficient Data' with clear badge/hatched pattern when telemetry is unavailable.",
+    "Always separate 'Datacenter Reference' from 'Community Residential' agents to prevent misrepresenting tier-1 backbone latency as real citizen availability.",
+    "Distinguish 'Observations' vs 'Explanations': label failures as DNS resolution timeout, TCP reset, or TLS handshake drop — never claim government censorship without multi-vantage ISP proof.",
+    "Ensure high contrast on dark surfaces: all interactive buttons must explicitly set text color on hover and focus.",
+    "Implement full mock datasets with realistic latency (DNS ms, TCP handshake ms, TLS cert verification ms, HTTP TTFB ms) and real popular domains (Wikipedia, Cloudflare, GitHub, Signal, DuckDuckGo, Telegram, BBC, WhatsApp, Fastly, Google DNS, etc.).",
+    "Provide interactive tabs and filters on all pages (Global Dashboard, World Map, Service Directory, Service Detail, Country Detail, Historical Trends, Comparison Tool, Contributor Onboarding with Docker/CLI commands, API Docs with curl examples, Methodology/Transparency, Roadmap, Auth & Contributor Portal)."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_slop": "Avoid generic centered white cards with high drop shadows. Use precise dark navy tactical glassmorphism, crisp 1px borders, monospace numeric metrics, and rich technical telemetry details.",
+    "spacing": "Generous spacing scale: p-4, p-6, p-8. Ensure card headers and table cells have adequate breathing room.",
+    "motion": "Use smooth subtle micro-animations for status badges, map hover states, and tab switches. Never use 'transition: all' to prevent breaking layout transforms.",
+    "buttons": "Pill or sharp modern button with subtle ring focus and solid high-contrast active states.",
+    "notifications": "Use Sonner for toast notifications on copy actions, key generation, and webhook triggers."
+  }
+}

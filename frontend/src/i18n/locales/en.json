@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "map": "Map",
+    "services": "Services",
+    "countries": "Countries",
+    "history": "History",
+    "compare": "Compare",
+    "alerts": "Alerts",
+    "more": "More",
+    "coverage": "Contributor coverage",
+    "methodology": "Methodology & data quality",
+    "api": "API documentation",
+    "roadmap": "Status & roadmap",
+    "docs": "Documentation",
+    "contribute": "Contribute",
+    "login": "Log in",
+    "register": "Sign up",
+    "account": "My agents & alerts",
+    "admin": "Moderation",
+    "logout": "Log out"
+  },
+  "status": {
+    "available_confirmed": "Confirmed available",
+    "available_single": "Available · single vantage",
+    "available_datacenter": "Reachable from datacenter",
+    "partial": "Partial functionality",
+    "unreachable": "Unreachable",
+    "insufficient_data": "Insufficient data"
+  },
+  "vantage": {
+    "community": "Community",
+    "datacenter": "Datacenter reference",
+    "community_hint": "Volunteer agents on residential, mobile, education or business networks.",
+    "datacenter_hint": "Cloud or datacenter networks. Shows reachability from a server, not what people in the country experience."
+  },
+  "outcome": {
+    "ok": "Succeeded",
+    "partial": "Partial",
+    "failed": "Failed"
+  },
+  "stage": {
+    "dns": "DNS",
+    "tcp": "TCP",
+    "tls": "TLS",
+    "http": "HTTP",
+    "performance": "Performance"
+  },
+  "reason": {
+    "timeout": "Timed out",
+    "nxdomain": "Domain not found (NXDOMAIN)",
+    "no_answer": "No DNS answer",
+    "servfail": "Resolver failure",
+    "refused": "Connection refused",
+    "reset": "Connection reset",
+    "unreachable": "Network unreachable",
+    "cert_invalid": "Certificate not trusted",
+    "cert_expired": "Certificate expired",
+    "hostname_mismatch": "Certificate hostname mismatch",
+    "handshake_failed": "TLS handshake failed",
+    "protocol_error": "Malformed HTTP response",
+    "private_address": "DNS answered with a private address",
+    "unsafe_redirect": "Unsafe redirect refused",
+    "too_many_redirects": "Too many redirects",
+    "unexpected_status": "Unexpected HTTP status",
+    "unexpected_content": "Expected content missing",
+    "slow_response": "Very slow response",
+    "other": "Other error"
+  },
+  "common": {
+    "insufficient_hint": "No country status is shown until at least {min} measurements exist in the last {hours}h.",
+    "observation_disclaimer": "These are observations, not explanations. A failed test alone never establishes blocking or censorship.",
+    "no_demo": "All figures on this page are real measurements. WebBorders never shows demo or simulated data."
+  }
+}

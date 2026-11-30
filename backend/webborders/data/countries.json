@@ -1,0 +1,1424 @@
+[
+{
+"code": "AF",
+"name": "Afghanistan",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "AL",
+"name": "Albania",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "DZ",
+"name": "Algeria",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "AS",
+"name": "American Samoa",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "AD",
+"name": "Andorra",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "AO",
+"name": "Angola",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "AI",
+"name": "Anguilla",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "AQ",
+"name": "Antarctica",
+"continent": "Antarctica",
+"subregion": "Antarctica"
+},
+{
+"code": "AG",
+"name": "Antigua and Barbuda",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "AR",
+"name": "Argentina",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "AM",
+"name": "Armenia",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "AW",
+"name": "Aruba",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "AU",
+"name": "Australia",
+"continent": "Oceania",
+"subregion": "Australia and New Zealand"
+},
+{
+"code": "AT",
+"name": "Austria",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "AZ",
+"name": "Azerbaijan",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "BH",
+"name": "Bahrain",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "BD",
+"name": "Bangladesh",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "BB",
+"name": "Barbados",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "BY",
+"name": "Belarus",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "BE",
+"name": "Belgium",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "BZ",
+"name": "Belize",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "BJ",
+"name": "Benin",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "BM",
+"name": "Bermuda",
+"continent": "North America",
+"subregion": "Northern America"
+},
+{
+"code": "BT",
+"name": "Bhutan",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "BO",
+"name": "Bolivia",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "BA",
+"name": "Bosnia and Herzegovina",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "BW",
+"name": "Botswana",
+"continent": "Africa",
+"subregion": "Southern Africa"
+},
+{
+"code": "BR",
+"name": "Brazil",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "IO",
+"name": "British Indian Ocean Territory",
+"continent": "Seven seas (open ocean)",
+"subregion": "Seven seas (open ocean)"
+},
+{
+"code": "VG",
+"name": "British Virgin Islands",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "BN",
+"name": "Brunei",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "BG",
+"name": "Bulgaria",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "BF",
+"name": "Burkina Faso",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "BI",
+"name": "Burundi",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "KH",
+"name": "Cambodia",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "CM",
+"name": "Cameroon",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "CA",
+"name": "Canada",
+"continent": "North America",
+"subregion": "Northern America"
+},
+{
+"code": "CV",
+"name": "Cape Verde",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "KY",
+"name": "Cayman Islands",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "CF",
+"name": "Central African Republic",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "TD",
+"name": "Chad",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "CL",
+"name": "Chile",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "CO",
+"name": "Colombia",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "KM",
+"name": "Comoros",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "CK",
+"name": "Cook Islands",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "CR",
+"name": "Costa Rica",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "HR",
+"name": "Croatia",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "CU",
+"name": "Cuba",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "CW",
+"name": "Curaçao",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "CY",
+"name": "Cyprus",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "CZ",
+"name": "Czech Republic",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "CD",
+"name": "Democratic Republic of the Congo",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "DK",
+"name": "Denmark",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "DJ",
+"name": "Djibouti",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "DM",
+"name": "Dominica",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "DO",
+"name": "Dominican Republic",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "TL",
+"name": "East Timor",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "EC",
+"name": "Ecuador",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "EG",
+"name": "Egypt",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "SV",
+"name": "El Salvador",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "GQ",
+"name": "Equatorial Guinea",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "ER",
+"name": "Eritrea",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "EE",
+"name": "Estonia",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "SZ",
+"name": "Eswatini",
+"continent": "Africa",
+"subregion": "Southern Africa"
+},
+{
+"code": "ET",
+"name": "Ethiopia",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "FK",
+"name": "Falkland Islands",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "FO",
+"name": "Faroe Islands",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "FM",
+"name": "Federated States of Micronesia",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "FJ",
+"name": "Fiji",
+"continent": "Oceania",
+"subregion": "Melanesia"
+},
+{
+"code": "FI",
+"name": "Finland",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "FR",
+"name": "France",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "PF",
+"name": "French Polynesia",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "TF",
+"name": "French Southern and Antarctic Lands",
+"continent": "Seven seas (open ocean)",
+"subregion": "Seven seas (open ocean)"
+},
+{
+"code": "GA",
+"name": "Gabon",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "GE",
+"name": "Georgia",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "DE",
+"name": "Germany",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "GH",
+"name": "Ghana",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "GR",
+"name": "Greece",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "GL",
+"name": "Greenland",
+"continent": "North America",
+"subregion": "Northern America"
+},
+{
+"code": "GD",
+"name": "Grenada",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "GU",
+"name": "Guam",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "GT",
+"name": "Guatemala",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "GG",
+"name": "Guernsey",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "GN",
+"name": "Guinea",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "GW",
+"name": "Guinea-Bissau",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "GY",
+"name": "Guyana",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "HT",
+"name": "Haiti",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "HM",
+"name": "Heard Island and McDonald Islands",
+"continent": "Seven seas (open ocean)",
+"subregion": "Seven seas (open ocean)"
+},
+{
+"code": "HN",
+"name": "Honduras",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "HK",
+"name": "Hong Kong",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "HU",
+"name": "Hungary",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "IS",
+"name": "Iceland",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "IN",
+"name": "India",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "ID",
+"name": "Indonesia",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "IR",
+"name": "Iran",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "IQ",
+"name": "Iraq",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "IE",
+"name": "Ireland",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "IM",
+"name": "Isle of Man",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "IL",
+"name": "Israel",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "IT",
+"name": "Italy",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "CI",
+"name": "Ivory Coast",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "JM",
+"name": "Jamaica",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "JP",
+"name": "Japan",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "JE",
+"name": "Jersey",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "JO",
+"name": "Jordan",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "KZ",
+"name": "Kazakhstan",
+"continent": "Asia",
+"subregion": "Central Asia"
+},
+{
+"code": "KE",
+"name": "Kenya",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "KI",
+"name": "Kiribati",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "XK",
+"name": "Kosovo",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "KW",
+"name": "Kuwait",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "KG",
+"name": "Kyrgyzstan",
+"continent": "Asia",
+"subregion": "Central Asia"
+},
+{
+"code": "LA",
+"name": "Laos",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "LV",
+"name": "Latvia",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "LB",
+"name": "Lebanon",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "LS",
+"name": "Lesotho",
+"continent": "Africa",
+"subregion": "Southern Africa"
+},
+{
+"code": "LR",
+"name": "Liberia",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "LY",
+"name": "Libya",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "LI",
+"name": "Liechtenstein",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "LT",
+"name": "Lithuania",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "LU",
+"name": "Luxembourg",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "MO",
+"name": "Macau",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "MG",
+"name": "Madagascar",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "MW",
+"name": "Malawi",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "MY",
+"name": "Malaysia",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "MV",
+"name": "Maldives",
+"continent": "Seven seas (open ocean)",
+"subregion": "Southern Asia"
+},
+{
+"code": "ML",
+"name": "Mali",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "MT",
+"name": "Malta",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "MH",
+"name": "Marshall Islands",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "MR",
+"name": "Mauritania",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "MU",
+"name": "Mauritius",
+"continent": "Seven seas (open ocean)",
+"subregion": "Eastern Africa"
+},
+{
+"code": "MX",
+"name": "Mexico",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "MD",
+"name": "Moldova",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "MC",
+"name": "Monaco",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "MN",
+"name": "Mongolia",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "ME",
+"name": "Montenegro",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "MS",
+"name": "Montserrat",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "MA",
+"name": "Morocco",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "MZ",
+"name": "Mozambique",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "MM",
+"name": "Myanmar",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "NA",
+"name": "Namibia",
+"continent": "Africa",
+"subregion": "Southern Africa"
+},
+{
+"code": "NR",
+"name": "Nauru",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "NP",
+"name": "Nepal",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "NL",
+"name": "Netherlands",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "NC",
+"name": "New Caledonia",
+"continent": "Oceania",
+"subregion": "Melanesia"
+},
+{
+"code": "NZ",
+"name": "New Zealand",
+"continent": "Oceania",
+"subregion": "Australia and New Zealand"
+},
+{
+"code": "NI",
+"name": "Nicaragua",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "NE",
+"name": "Niger",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "NG",
+"name": "Nigeria",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "NU",
+"name": "Niue",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "NF",
+"name": "Norfolk Island",
+"continent": "Oceania",
+"subregion": "Australia and New Zealand"
+},
+{
+"code": "KP",
+"name": "North Korea",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "MK",
+"name": "North Macedonia",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "MP",
+"name": "Northern Mariana Islands",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "NO",
+"name": "Norway",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "OM",
+"name": "Oman",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "PK",
+"name": "Pakistan",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "PW",
+"name": "Palau",
+"continent": "Oceania",
+"subregion": "Micronesia"
+},
+{
+"code": "PS",
+"name": "Palestine",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "PA",
+"name": "Panama",
+"continent": "North America",
+"subregion": "Central America"
+},
+{
+"code": "PG",
+"name": "Papua New Guinea",
+"continent": "Oceania",
+"subregion": "Melanesia"
+},
+{
+"code": "PY",
+"name": "Paraguay",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "CN",
+"name": "People's Republic of China",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "PE",
+"name": "Peru",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "PH",
+"name": "Philippines",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "PN",
+"name": "Pitcairn Islands",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "PL",
+"name": "Poland",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "PT",
+"name": "Portugal",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "PR",
+"name": "Puerto Rico",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "QA",
+"name": "Qatar",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "CG",
+"name": "Republic of the Congo",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "RO",
+"name": "Romania",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "RU",
+"name": "Russia",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "RW",
+"name": "Rwanda",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "BL",
+"name": "Saint Barthélemy",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "SH",
+"name": "Saint Helena",
+"continent": "Seven seas (open ocean)",
+"subregion": "Western Africa"
+},
+{
+"code": "KN",
+"name": "Saint Kitts and Nevis",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "LC",
+"name": "Saint Lucia",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "MF",
+"name": "Saint Martin",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "PM",
+"name": "Saint Pierre and Miquelon",
+"continent": "North America",
+"subregion": "Northern America"
+},
+{
+"code": "VC",
+"name": "Saint Vincent and the Grenadines",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "WS",
+"name": "Samoa",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "SM",
+"name": "San Marino",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "SA",
+"name": "Saudi Arabia",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "SN",
+"name": "Senegal",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "RS",
+"name": "Serbia",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "SC",
+"name": "Seychelles",
+"continent": "Seven seas (open ocean)",
+"subregion": "Eastern Africa"
+},
+{
+"code": "SL",
+"name": "Sierra Leone",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "SG",
+"name": "Singapore",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "SX",
+"name": "Sint Maarten",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "SK",
+"name": "Slovakia",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "SI",
+"name": "Slovenia",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "SB",
+"name": "Solomon Islands",
+"continent": "Oceania",
+"subregion": "Melanesia"
+},
+{
+"code": "SO",
+"name": "Somalia",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "ZA",
+"name": "South Africa",
+"continent": "Africa",
+"subregion": "Southern Africa"
+},
+{
+"code": "GS",
+"name": "South Georgia and the South Sandwich Islands",
+"continent": "Seven seas (open ocean)",
+"subregion": "Seven seas (open ocean)"
+},
+{
+"code": "KR",
+"name": "South Korea",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "SS",
+"name": "South Sudan",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "ES",
+"name": "Spain",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "LK",
+"name": "Sri Lanka",
+"continent": "Asia",
+"subregion": "Southern Asia"
+},
+{
+"code": "SD",
+"name": "Sudan",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "SR",
+"name": "Suriname",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "SE",
+"name": "Sweden",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "CH",
+"name": "Switzerland",
+"continent": "Europe",
+"subregion": "Western Europe"
+},
+{
+"code": "SY",
+"name": "Syria",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "ST",
+"name": "São Tomé and Príncipe",
+"continent": "Africa",
+"subregion": "Middle Africa"
+},
+{
+"code": "TW",
+"name": "Taiwan",
+"continent": "Asia",
+"subregion": "Eastern Asia"
+},
+{
+"code": "TJ",
+"name": "Tajikistan",
+"continent": "Asia",
+"subregion": "Central Asia"
+},
+{
+"code": "TZ",
+"name": "Tanzania",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "TH",
+"name": "Thailand",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "BS",
+"name": "The Bahamas",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "GM",
+"name": "The Gambia",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "TG",
+"name": "Togo",
+"continent": "Africa",
+"subregion": "Western Africa"
+},
+{
+"code": "TO",
+"name": "Tonga",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "TT",
+"name": "Trinidad and Tobago",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "TN",
+"name": "Tunisia",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "TR",
+"name": "Turkey",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "TM",
+"name": "Turkmenistan",
+"continent": "Asia",
+"subregion": "Central Asia"
+},
+{
+"code": "TC",
+"name": "Turks and Caicos Islands",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "TV",
+"name": "Tuvalu",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "UG",
+"name": "Uganda",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "UA",
+"name": "Ukraine",
+"continent": "Europe",
+"subregion": "Eastern Europe"
+},
+{
+"code": "AE",
+"name": "United Arab Emirates",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "GB",
+"name": "United Kingdom",
+"continent": "Europe",
+"subregion": "Northern Europe"
+},
+{
+"code": "VI",
+"name": "United States Virgin Islands",
+"continent": "North America",
+"subregion": "Caribbean"
+},
+{
+"code": "US",
+"name": "United States of America",
+"continent": "North America",
+"subregion": "Northern America"
+},
+{
+"code": "UY",
+"name": "Uruguay",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "UZ",
+"name": "Uzbekistan",
+"continent": "Asia",
+"subregion": "Central Asia"
+},
+{
+"code": "VU",
+"name": "Vanuatu",
+"continent": "Oceania",
+"subregion": "Melanesia"
+},
+{
+"code": "VA",
+"name": "Vatican City",
+"continent": "Europe",
+"subregion": "Southern Europe"
+},
+{
+"code": "VE",
+"name": "Venezuela",
+"continent": "South America",
+"subregion": "South America"
+},
+{
+"code": "VN",
+"name": "Vietnam",
+"continent": "Asia",
+"subregion": "South-Eastern Asia"
+},
+{
+"code": "WF",
+"name": "Wallis and Futuna",
+"continent": "Oceania",
+"subregion": "Polynesia"
+},
+{
+"code": "EH",
+"name": "Western Sahara",
+"continent": "Africa",
+"subregion": "Northern Africa"
+},
+{
+"code": "YE",
+"name": "Yemen",
+"continent": "Asia",
+"subregion": "Western Asia"
+},
+{
+"code": "ZM",
+"name": "Zambia",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "ZW",
+"name": "Zimbabwe",
+"continent": "Africa",
+"subregion": "Eastern Africa"
+},
+{
+"code": "AX",
+"name": "Åland",
+"continent": "Europe",
+"subregion": "Northern Europe"
+}
+]

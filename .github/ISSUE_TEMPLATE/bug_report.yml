@@ -1,0 +1,46 @@
+name: Bug report
+description: Something on the site, API or agent does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems must not be reported here. See SECURITY.md.
+        Never paste agent keys, webhook secrets or your IP address.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options: [Website, Public API, Agent, Ingestion / validation, Alerts / webhooks, Self-hosting / Docker, Documentation]
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the URL or command and the exact error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Go to ...\n2. Click ...\n3. See error"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown on the Status page, at /api/v1/health, or by `webborders-agent --version`.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, Python version, Docker version as relevant.

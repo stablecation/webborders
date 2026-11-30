@@ -1,34 +1,47 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+.maplibregl-canvas:focus-visible {
+  outline: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.maplibregl-ctrl-group {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border));
+  box-shadow: none !important;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid hsl(var(--border)) !important;
 }
 
-.App-link {
-    color: #61dafb;
+.dark .maplibregl-ctrl-icon {
+  filter: invert(1) hue-rotate(180deg);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.maplibregl-ctrl-attrib {
+  background: hsl(var(--card) / 0.85) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  font-size: 10px;
 }
+
+.maplibregl-ctrl-attrib a {
+  color: inherit !important;
+}
+
+.prose-wb {
+  @apply text-sm leading-7 text-foreground sm:text-base;
+}
+.prose-wb h1 { @apply mb-4 mt-2 text-3xl font-bold; }
+.prose-wb h2 { @apply mb-3 mt-10 border-b pb-2 text-xl font-semibold; }
+.prose-wb h3 { @apply mb-2 mt-8 text-lg font-semibold; }
+.prose-wb p { @apply my-3 text-muted-foreground; }
+.prose-wb ul { @apply my-3 list-disc pl-6 text-muted-foreground; }
+.prose-wb ol { @apply my-3 list-decimal pl-6 text-muted-foreground; }
+.prose-wb li { @apply my-1; }
+.prose-wb a { @apply text-primary underline-offset-4 hover:underline; }
+.prose-wb code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground; }
+.prose-wb pre { @apply my-4 overflow-x-auto rounded-lg border bg-muted/60 p-4 text-xs leading-6; }
+.prose-wb pre code { @apply bg-transparent p-0; }
+.prose-wb table { @apply my-4 w-full border-collapse text-sm; }
+.prose-wb th { @apply border-b px-3 py-2 text-left font-semibold; }
+.prose-wb td { @apply border-b px-3 py-2 align-top text-muted-foreground; }
+.prose-wb blockquote { @apply my-4 border-l-2 border-primary pl-4 italic text-muted-foreground; }
+.prose-wb hr { @apply my-8; }

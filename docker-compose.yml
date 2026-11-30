@@ -1,0 +1,66 @@
+name: webborders
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1})"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME:-webborders}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      IP_HASH_SECRET: ${IP_HASH_SECRET:?Set IP_HASH_SECRET in .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CORS_ORIGINS: ${PUBLIC_URL:-http://localhost:8080}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY_HEADERS: "true"
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      REFERENCE_AGENT_ENABLED: ${REFERENCE_AGENT_ENABLED:-true}
+      REFERENCE_AGENT_INTERVAL_SECONDS: ${REFERENCE_AGENT_INTERVAL_SECONDS:-900}
+      REFERENCE_AGENT_COUNTRY: ${REFERENCE_AGENT_COUNTRY:-auto}
+      REFERENCE_AGENT_LABEL: ${REFERENCE_AGENT_LABEL:-Datacenter reference agent}
+      REGISTRATIONS_PER_IP_PER_HOUR: ${REGISTRATIONS_PER_IP_PER_HOUR:-5}
+      DATA_LICENSE: ${DATA_LICENSE:-CC-BY-4.0}
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        REACT_APP_BACKEND_URL: ${PUBLIC_URL:-http://localhost:8080}
+        REACT_APP_REPOSITORY_URL: ${REPOSITORY_URL:-}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+
+  agent:
+    profiles: ["agent"]
+    build:
+      context: agent
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      WEBBORDERS_SERVER: http://backend:8001
+      WEBBORDERS_ALLOW_INSECURE_SERVER: "true"
+      WEBBORDERS_AGENT_KEY: ${WEBBORDERS_AGENT_KEY:-}
+
+volumes:
+  mongo-data:

@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "note": "Proposed work items for contributors. Claim one by opening or commenting on an issue before starting.",
+  "tasks": [
+    {
+      "id": "WB-001",
+      "area": "adapters",
+      "difficulty": "beginner",
+      "title": "Add a Tor Project website adapter",
+      "summary": "Monitor the reachability of www.torproject.org, a key resource for people seeking online privacy.",
+      "acceptance_criteria": [
+        "New file backend/webborders/adapters/services/tor_project.py with slug 'tor-project' and one GET target",
+        "The target uses a body_marker that is present on the current home page",
+        "pytest tests/test_adapters.py passes",
+        "The PR includes output of 'webborders-agent check --service tor-project'"
+      ],
+      "files": ["backend/webborders/adapters/services/"]
+    },
+    {
+      "id": "WB-002",
+      "area": "adapters",
+      "difficulty": "beginner",
+      "title": "Add a Wikidata adapter",
+      "summary": "Add the Wikidata main page as a reference-category service next to Wikipedia.",
+      "acceptance_criteria": [
+        "Adapter with slug 'wikidata', category 'reference', at least one target",
+        "No query or SPARQL endpoints are used",
+        "Adapter contract tests pass"
+      ],
+      "files": ["backend/webborders/adapters/services/"]
+    },
+    {
+      "id": "WB-003",
+      "area": "adapters",
+      "difficulty": "beginner",
+      "title": "Add a Mozilla website adapter",
+      "summary": "Monitor www.mozilla.org, commonly used to download Firefox.",
+      "acceptance_criteria": [
+        "Adapter with slug 'mozilla' and a stable target with an expected status list that matches current behaviour",
+        "Any redirect host is listed in allow_redirect_hosts and documented in the PR",
+        "Adapter contract tests pass"
+      ],
+      "files": ["backend/webborders/adapters/services/"]
+    },
+    {
+      "id": "WB-004",
+      "area": "adapters",
+      "difficulty": "intermediate",
+      "title": "Add a second YouTube target for the thumbnail CDN",
+      "summary": "Video sites often fail partially: the page loads but media hosts do not. Add a target on a stable, non-personal static asset host used by YouTube.",
+      "acceptance_criteria": [
+        "A second target is added to the existing YouTube adapter with a documented rationale",
+        "The chosen URL is public, small, cacheable and not tied to a specific user's content",
+        "Service detail page shows both targets with separate evidence",
+        "Adapter contract tests pass"
+      ],
+      "files": ["backend/webborders/adapters/services/youtube.py"]
+    },
+    {
+      "id": "WB-005",
+      "area": "i18n",
+      "difficulty": "beginner",
+      "title": "Add a Spanish interface translation",
+      "summary": "Translate the interface strings into Spanish.",
+      "acceptance_criteria": [
+        "New file frontend/src/i18n/locales/es.json with every key from en.json",
+        "Locale registered in frontend/src/i18n/index.js",
+        "The i18n unit test passes",
+        "Status terms keep their neutral meaning (no wording that implies blocking)"
+      ],
+      "files": ["frontend/src/i18n/locales/", "frontend/src/i18n/index.js"]
+    },
+    {
+      "id": "WB-006",
+      "area": "i18n",
+      "difficulty": "intermediate",
+      "title": "Add a language switcher",
+      "summary": "Let visitors choose a language from the navigation bar once more than one locale exists.",
+      "acceptance_criteria": [
+        "Switcher appears only when LOCALES has more than one entry",
+        "Choice persists in localStorage and sets the html lang attribute",
+        "Keyboard accessible, with a data-testid on the trigger and each option",
+        "Unit test for the persistence logic"
+      ],
+      "files": ["frontend/src/components/layout/Navbar.jsx", "frontend/src/i18n/index.js"]
+    },
+    {
+      "id": "WB-007",
+      "area": "frontend",
+      "difficulty": "beginner",
+      "title": "Accessible table alternative to the world map",
+      "summary": "Screen-reader and keyboard users need the map's data in a table.",
+      "acceptance_criteria": [
+        "Map page offers a 'View as table' toggle listing every country with data and its status",
+        "Table is sortable by country and status",
+        "Countries without data are not listed as having a status",
+        "Passes an axe accessibility check with no serious violations"
+      ],
+      "files": ["frontend/src/pages/MapPage.jsx"]
+    },
+    {
+      "id": "WB-008",
+      "area": "frontend",
+      "difficulty": "intermediate",
+      "title": "Seven-day sparklines in the service directory",
+      "summary": "Show a small daily availability trend next to each service.",
+      "acceptance_criteria": [
+        "Each service row shows a sparkline of daily ok ratios for the community vantage",
+        "Days with insufficient data are rendered as gaps, never as zero",
+        "No more than one extra API request per page load (add a batched endpoint if needed, with tests)"
+      ],
+      "files": ["frontend/src/pages/Services.jsx", "backend/webborders/routers/services.py"]
+    },
+    {
+      "id": "WB-009",
+      "area": "frontend",
+      "difficulty": "intermediate",
+      "title": "Shareable URLs for History and Compare",
+      "summary": "Keep selected services, countries, vantage and range in the URL so views can be shared.",
+      "acceptance_criteria": [
+        "Filters are read from and written to query parameters",
+        "Opening a shared URL restores the same view",
+        "Invalid parameters fall back to defaults without errors"
+      ],
+      "files": ["frontend/src/pages/History.jsx", "frontend/src/pages/Compare.jsx"]
+    },
+    {
+      "id": "WB-010",
+      "area": "frontend",
+      "difficulty": "beginner",
+      "title": "Component tests for status and vantage badges",
+      "summary": "Add React Testing Library tests for StatusBadge and VantageBadge.",
+      "acceptance_criteria": [
+        "Tests cover every status, both confidence levels and both vantages",
+        "A datacenter badge never renders the word 'country-wide'",
+        "Tests run in CI with 'yarn test'"
+      ],
+      "files": ["frontend/src/components/common/"]
+    },
+    {
+      "id": "WB-011",
+      "area": "testing",
+      "difficulty": "advanced",
+      "title": "Playwright end-to-end tests in CI",
+      "summary": "Run the stack with Docker Compose in CI and exercise the main public and contributor flows in a browser.",
+      "acceptance_criteria": [
+        "New workflow job starts docker compose, waits for /api/v1/health and runs Playwright",
+        "Covers: dashboard loads, map renders, service detail, register, create and revoke an agent key, create a webhook",
+        "Uses a throwaway database and no external network targets beyond the reviewed adapters",
+        "Artifacts (traces, screenshots) uploaded on failure"
+      ],
+      "files": [".github/workflows/", "e2e/"]
+    },
+    {
+      "id": "WB-012",
+      "area": "agent",
+      "difficulty": "intermediate",
+      "title": "IPv4 and IPv6 specific measurements",
+      "summary": "Record which address family was used and optionally measure both.",
+      "acceptance_criteria": [
+        "Agent reports the address family of the TCP connection",
+        "Optional flag to measure each target over both families when available",
+        "Server stores the family; aggregation can filter by it; existing clients remain valid",
+        "Agent stays standard-library only; tests added on both sides"
+      ],
+      "files": ["agent/webborders_agent/checks/", "backend/webborders/models.py"]
+    },
+    {
+      "id": "WB-013",
+      "area": "agent",
+      "difficulty": "advanced",
+      "title": "Resolver comparison with DNS-over-HTTPS",
+      "summary": "Compare system-resolver answers with a public DoH resolver and report divergence as a neutral flag.",
+      "acceptance_criteria": [
+        "Opt-in agent setting; disabled by default",
+        "Divergence is attached as a flag, never as a rejection or a status change",
+        "UI wording describes the difference without attributing a cause",
+        "Methodology document updated"
+      ],
+      "files": ["agent/webborders_agent/checks/dns_check.py", "backend/webborders/validation.py", "docs/METHODOLOGY.md"]
+    },
+    {
+      "id": "WB-014",
+      "area": "agent",
+      "difficulty": "beginner",
+      "title": "systemd unit for the agent",
+      "summary": "Provide a hardened systemd service file for Linux hosts.",
+      "acceptance_criteria": [
+        "agent/contrib/webborders-agent.service runs as an unprivileged user with NoNewPrivileges, ProtectSystem=strict and a restart policy",
+        "Key is read from an EnvironmentFile with restrictive permissions",
+        "docs/AGENT.md documents installation"
+      ],
+      "files": ["agent/contrib/", "docs/AGENT.md"]
+    },
+    {
+      "id": "WB-015",
+      "area": "agent",
+      "difficulty": "advanced",
+      "title": "Signed agent releases",
+      "summary": "Publish versioned agent packages and container images with verifiable signatures.",
+      "acceptance_criteria": [
+        "Release workflow builds a wheel and a multi-arch image on tags",
+        "Artifacts are signed with Sigstore keyless signing",
+        "docs/AGENT.md explains how to verify a release",
+        "Contribute page links to the latest release when the repository URL is configured"
+      ],
+      "files": [".github/workflows/", "docs/AGENT.md"]
+    },
+    {
+      "id": "WB-016",
+      "area": "agent",
+      "difficulty": "beginner",
+      "title": "Raspberry Pi tutorial",
+      "summary": "Write a step-by-step guide for running the agent on a Raspberry Pi at home.",
+      "acceptance_criteria": [
+        "docs/guides/raspberry-pi.md covers OS setup, Docker or Python install, key handling and updates",
+        "Tested on at least one Pi model, stated in the guide",
+        "Linked from docs/AGENT.md"
+      ],
+      "files": ["docs/guides/"]
+    },
+    {
+      "id": "WB-017",
+      "area": "backend",
+      "difficulty": "intermediate",
+      "title": "Optional offline GeoIP verification of agent country",
+      "summary": "Use a freely licensed offline database to compare an agent's declared country with its connection, without storing the IP.",
+      "acceptance_criteria": [
+        "Disabled unless an operator configures a database path",
+        "Check runs in memory at task fetch time; only the result (match / mismatch / unknown) is stored",
+        "location_source becomes 'geoip_verified' on match; mismatches are shown to the owner and admin only",
+        "Documentation states the database licence and attribution requirements"
+      ],
+      "files": ["backend/webborders/routers/agent_api.py", "backend/webborders/models.py"]
+    },
+    {
+      "id": "WB-018",
+      "area": "backend",
+      "difficulty": "intermediate",
+      "title": "Network diversity for corroboration",
+      "summary": "Require agents on different ASNs, not just different accounts, before marking a status corroborated.",
+      "acceptance_criteria": [
+        "New setting MIN_CORROBORATING_ASNS (default 1 keeps current behaviour)",
+        "Aggregation counts distinct declared ASNs; agents without ASN count as one group",
+        "Methodology page shows the new rule",
+        "Unit tests for the aggregation"
+      ],
+      "files": ["backend/webborders/aggregation.py", "backend/webborders/config.py"]
+    },
+    {
+      "id": "WB-019",
+      "area": "backend",
+      "difficulty": "beginner",
+      "title": "HTTP caching headers for public endpoints",
+      "summary": "Add short Cache-Control max-age values to public read endpoints to reduce load.",
+      "acceptance_criteria": [
+        "Public GET endpoints send Cache-Control: public, max-age=60 (configurable)",
+        "Authenticated, admin and agent endpoints keep no-store",
+        "Tests assert the headers"
+      ],
+      "files": ["backend/server.py"]
+    },
+    {
+      "id": "WB-020",
+      "area": "backend",
+      "difficulty": "beginner",
+      "title": "NDJSON export format",
+      "summary": "Add newline-delimited JSON as an export format for streaming tools.",
+      "acceptance_criteria": [
+        "New exporter in backend/webborders/exports/ registered as 'ndjson'",
+        "Appears in /api/v1/export/formats and as a button on export panels",
+        "Each line is a valid JSON object; licence and methodology metadata are preserved",
+        "Tests added"
+      ],
+      "files": ["backend/webborders/exports/"]
+    },
+    {
+      "id": "WB-021",
+      "area": "backend",
+      "difficulty": "advanced",
+      "title": "Retention policy with hourly roll-ups",
+      "summary": "Keep raw measurements for a configurable period and preserve history as hourly aggregates.",
+      "acceptance_criteria": [
+        "Scheduled job rolls raw measurements older than RAW_RETENTION_DAYS into an hourly aggregate collection",
+        "History and export endpoints read seamlessly from both",
+        "Job is idempotent and never drops data that has not been rolled up",
+        "Disabled by default; documented in SELF_HOSTING.md"
+      ],
+      "files": ["backend/webborders/aggregation.py"]
+    },
+    {
+      "id": "WB-022",
+      "area": "backend",
+      "difficulty": "intermediate",
+      "title": "Webhook retries with backoff",
+      "summary": "Retry failed webhook deliveries a few times with exponential backoff before counting a failure.",
+      "acceptance_criteria": [
+        "Up to 3 attempts with increasing delay; delivery log shows each attempt",
+        "Retries survive a process restart or are explicitly documented as best-effort",
+        "SSRF checks run on every attempt",
+        "Tests with a local test server"
+      ],
+      "files": ["backend/webborders/alerts.py"]
+    },
+    {
+      "id": "WB-023",
+      "area": "backend",
+      "difficulty": "beginner",
+      "title": "Filters for the RSS alert feed",
+      "summary": "Allow /api/v1/alerts/rss?service=...&country=... like the JSON feed.",
+      "acceptance_criteria": [
+        "Same validation as /api/v1/alerts",
+        "Channel title reflects the filters",
+        "Alerts page shows a copyable filtered RSS link",
+        "Tests added"
+      ],
+      "files": ["backend/webborders/routers/insights.py", "frontend/src/pages/Alerts.jsx"]
+    },
+    {
+      "id": "WB-024",
+      "area": "security",
+      "difficulty": "intermediate",
+      "title": "Optional TOTP two-factor authentication",
+      "summary": "Let contributors and the admin protect their accounts with an authenticator app.",
+      "acceptance_criteria": [
+        "Enrol, verify and disable flows on the account page",
+        "Recovery codes shown once and stored hashed",
+        "Login requires the code when enabled; attempts are rate limited",
+        "No external service dependency"
+      ],
+      "files": ["backend/webborders/routers/auth.py", "frontend/src/pages/Account.jsx"]
+    },
+    {
+      "id": "WB-025",
+      "area": "security",
+      "difficulty": "intermediate",
+      "title": "Password reset via operator-configured SMTP",
+      "summary": "Allow password resets when an operator configures their own SMTP server.",
+      "acceptance_criteria": [
+        "Disabled unless SMTP settings are present; the login page hides the link otherwise",
+        "Single-use, hashed tokens expiring after one hour",
+        "Response does not reveal whether an email is registered",
+        "All sessions are invalidated after a reset"
+      ],
+      "files": ["backend/webborders/routers/auth.py", "frontend/src/pages/Auth.jsx"]
+    },
+    {
+      "id": "WB-026",
+      "area": "docs",
+      "difficulty": "beginner",
+      "title": "Volunteer safety guide",
+      "summary": "Write plain-language guidance on personal risk, network permissions and what the agent sends.",
+      "acceptance_criteria": [
+        "docs/guides/volunteer-safety.md reviewed by at least one maintainer",
+        "Explains what data leaves the device and what the server publishes",
+        "Linked from the Contribute page and docs/AGENT.md"
+      ],
+      "files": ["docs/guides/"]
+    },
+    {
+      "id": "WB-027",
+      "area": "docs",
+      "difficulty": "beginner",
+      "title": "Translate CONTRIBUTING.md",
+      "summary": "Provide the contributing guide in another language.",
+      "acceptance_criteria": [
+        "docs/i18n/<lang>/CONTRIBUTING.md mirrors the English version",
+        "Header states the English version is authoritative and the date of translation"
+      ],
+      "files": ["docs/i18n/"]
+    },
+    {
+      "id": "WB-028",
+      "area": "integrations",
+      "difficulty": "advanced",
+      "title": "Context links to OONI Explorer",
+      "summary": "On service × country views, offer a link to related OONI measurements so users can investigate interference with appropriate tools.",
+      "acceptance_criteria": [
+        "Link built from the service's homepage domain and the country code; no data copied from OONI",
+        "Clearly labelled as an external resource with its own methodology",
+        "No change to WebBorders status or wording"
+      ],
+      "files": ["frontend/src/pages/ServiceDetail.jsx", "frontend/src/pages/CountryDetail.jsx"]
+    },
+    {
+      "id": "WB-029",
+      "area": "devops",
+      "difficulty": "intermediate",
+      "title": "Helm chart",
+      "summary": "Package the backend and frontend for Kubernetes.",
+      "acceptance_criteria": [
+        "deploy/helm/webborders with values for image tags, secrets references and ingress",
+        "Secrets come from existing Kubernetes secrets, never from values files",
+        "helm lint and a kind-based install run in CI"
+      ],
+      "files": ["deploy/helm/"]
+    },
+    {
+      "id": "WB-030",
+      "area": "data",
+      "difficulty": "advanced",
+      "title": "Sub-national regions",
+      "summary": "Allow agents to declare an ISO 3166-2 region and show regional breakdowns where enough data exists.",
+      "acceptance_criteria": [
+        "Optional region field on agents, validated against ISO 3166-2",
+        "Region shown only when at least 3 distinct agents report from it, to protect volunteer privacy",
+        "Country aggregates unchanged",
+        "Methodology and privacy documentation updated"
+      ],
+      "files": ["backend/webborders/models.py", "backend/webborders/aggregation.py", "frontend/src/pages/CountryDetail.jsx"]
+    }
+  ]
+}

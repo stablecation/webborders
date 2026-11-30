@@ -1,0 +1,45 @@
+name: New service adapter
+description: Propose a public service for volunteers to monitor
+labels: ["adapter", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: Read docs/ADAPTERS.md first. Each target is requested by every agent at most every 5 minutes.
+  - type: input
+    id: service
+    attributes:
+      label: Service name and homepage
+      placeholder: Tor Project – https://www.torproject.org
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why monitor it?
+      description: Who relies on it, and why does its availability across countries matter?
+    validations:
+      required: true
+  - type: textarea
+    id: targets
+    attributes:
+      label: Proposed targets
+      description: URL, method, expected status codes, optional body marker.
+    validations:
+      required: true
+  - type: input
+    id: permission
+    attributes:
+      label: Evidence that automated access is permitted
+      description: Link to terms of service, robots.txt or documentation.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The endpoints are public, need no login or cookies, and contain no personal data.
+          required: true
+        - label: The responses are small and cheap for the operator to serve.
+          required: true
+        - label: I am willing to open the pull request myself.

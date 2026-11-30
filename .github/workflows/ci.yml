@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      MONGO_URL: mongodb://localhost:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.dev.txt
+      - run: pip install -r requirements.dev.txt
+      - run: flake8 webborders server.py tests
+      - run: pytest
+
+  agent:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    defaults:
+      run:
+        working-directory: agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install ".[test]"
+      - run: pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node scripts/standalone.js
+      - run: yarn install --network-timeout 600000
+      - run: CI=true yarn test --watchAll=false
+      - run: yarn build
+        env:
+          REACT_APP_BACKEND_URL: http://localhost:8080
+          GENERATE_SOURCEMAP: "false"
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/render_contributor_tasks.py --check
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, agent, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && sed -i "s/^JWT_SECRET=.*/JWT_SECRET=ci-$(openssl rand -hex 16)/; s/^IP_HASH_SECRET=.*/IP_HASH_SECRET=ci-$(openssl rand -hex 16)/" .env
+      - run: docker compose build
+      - run: docker compose up -d
+      - name: Wait for the API
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:8080/api/v1/health && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - run: curl -fsS http://localhost:8080/ | grep -q "<div id=\"root\">"
+      - if: always()
+        run: docker compose down -v

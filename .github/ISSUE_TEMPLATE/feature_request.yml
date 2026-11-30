@@ -1,0 +1,39 @@
+name: Feature proposal
+description: Suggest an improvement or new capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user need or limitation does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? Mockups or API sketches welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it is done?
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project principles
+      options:
+        - label: The proposal does not attribute failures to censorship, governments or ISPs.
+          required: true
+        - label: The proposal keeps datacenter and community measurements separate.
+          required: true
+        - label: The proposal does not expose volunteer IP addresses or identities.
+          required: true
+        - label: The proposal needs no paid or proprietary dependency for core functionality.
+          required: true
