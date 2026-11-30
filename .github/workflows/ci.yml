@@ -65,7 +65,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
-      - run: node scripts/standalone.js
       - run: yarn install --network-timeout 600000
       - run: CI=true yarn test --watchAll=false
       - run: yarn build

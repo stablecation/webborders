@@ -3,16 +3,12 @@
 FROM node:22-alpine AS frontend-build
 WORKDIR /app
 COPY frontend/package.json frontend/yarn.lock* ./
-COPY frontend/scripts ./scripts
-COPY frontend/public ./public
-RUN node scripts/standalone.js && yarn install --network-timeout 600000
+RUN yarn install --network-timeout 600000
 COPY frontend/ .
-RUN node scripts/standalone.js
 ENV REACT_APP_BACKEND_URL="" \
     REACT_APP_REPOSITORY_URL=https://github.com/stablecation/webborders \
     GENERATE_SOURCEMAP=false \
-    INLINE_RUNTIME_CHUNK=false \
-    DISABLE_EMERGENT_OVERLAY=true
+    INLINE_RUNTIME_CHUNK=false
 RUN yarn build
 
 FROM python:3.12-slim

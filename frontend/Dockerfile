@@ -1,17 +1,13 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json yarn.lock* ./
-COPY scripts ./scripts
-COPY public ./public
-RUN node scripts/standalone.js && yarn install --network-timeout 600000
+RUN yarn install --network-timeout 600000
 COPY . .
-RUN node scripts/standalone.js
 ARG REACT_APP_BACKEND_URL
 ARG REACT_APP_REPOSITORY_URL=
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL \
     REACT_APP_REPOSITORY_URL=$REACT_APP_REPOSITORY_URL \
-    GENERATE_SOURCEMAP=false \
-    DISABLE_EMERGENT_OVERLAY=true
+    GENERATE_SOURCEMAP=false
 RUN test -n "$REACT_APP_BACKEND_URL" && yarn build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine

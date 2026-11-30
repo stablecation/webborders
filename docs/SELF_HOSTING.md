@@ -125,12 +125,4 @@ docker compose up -d --build
 
 Indexes are created at start-up. Adapters are synchronised from the code on every start.
 
-## Hosting-specific files
-
-The repository was bootstrapped in a hosted development environment that injects a preview script, an analytics snippet and two development-only packages into the frontend. They are not used by WebBorders. `frontend/scripts/standalone.js` removes them; the frontend Dockerfile and CI run it automatically. Run it once yourself before local frontend development:
-
-```bash
-cd frontend && node scripts/standalone.js
-```
-
 The interface loads the IBM Plex Sans, Plus Jakarta Sans and JetBrains Mono fonts from Google Fonts. To avoid third-party requests, self-host the fonts and update `public/index.html`.
