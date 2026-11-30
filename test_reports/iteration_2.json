@@ -1,0 +1,32 @@
+{
+  "summary": "Iteration 2 retest. All fixes from iteration 1 verified against the public preview URL. Backend: new e2e retest suite 9/9 passed (the developers route, CORS with an explicit origin, httpOnly cookies, the 409 agent cap not consuming quota, webhook create/delete/404, private-IP webhook refused, services structure, lockout after 5 failures). Unit tests 41/41 passed. Frontend: /developers works by deep link and refresh (H1 'API documentation'). More->API and the footer API link both go to /developers. 6/6 Try-it buttons returned JSON. At 390px every mobile-nav link (15) navigates and the sheet closes. At 390px scrollWidth is 390 on /compare, /countries/US, /coverage, /docs/readme, /dashboard and 9 other pages. Every dashboard services-widget row shows COMMUNITY 'Insufficient data' and a DATACENTER label. In the UI: registration, agent create (secret dialog with wbk_ key) and revoke work. Webhook create (secret shown), delete opens a confirmation, cancel keeps the webhook, confirm removes it. Admin login -> /admin 'Instance moderation' -> logout works. The public regression pages render with no page errors.",
+  "backend_issues": {"critical": [], "minor": [
+    {"endpoint": "POST /api/v1/me/agents", "issue": "The active-agent count check and the insert are not atomic. Two concurrent requests could create a 4th active agent. Low risk."}
+  ]},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Logout from /account", "issue": "The logout handler navigates to '/', but the user ends up on /login?next=%2Faccount. The protected route redirects before the navigate takes effect. This is minor UX.", "affected_selectors": ["[data-testid='nav-logout']"]}
+    ],
+    "design_issues": [
+      {"screen": "Account > webhook delete AlertDialog", "issues": ["AlertDialogDescription uses break-all, so normal words wrap mid-word ('undon e.'). Put break-all only on a span around the URL, or use break-words."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/e2e/test_iteration2_retest.py", "/app/test_reports/pytest/iteration2_retest.xml"],
+  "action_items": [
+    "Optional: in Account.jsx, limit break-all in the webhook delete dialog to the URL only",
+    "Optional: on logout from a protected page, land on '/' instead of /login?next=...",
+    "Optional: make the agent cap atomic (e.g. a conditional insert or a per-user counter)"
+  ],
+  "critical_code_review_comments": [
+    "account.py create_agent: count_documents followed by insert_one is a TOCTOU race on max_agents_per_user",
+    "seed_admin is correct: it creates the admin only if missing and never overwrites. Hashes start with $2b$."
+  ],
+  "updated_files": ["/app/backend/tests/e2e/test_iteration2_retest.py"],
+  "success_rate": {"backend": "100%", "frontend": "100% (2 cosmetic issues)"},
+  "test_credentials": "Admin from /app/memory/test_credentials.md works",
+  "seed_data_creation": "Created 2 users (test_retest2_1744c4bf@example.org via API, test_retest2ui@example.org via UI), 7 agents (all revoked, no measurements submitted) and 2 webhooks (deleted). Afterwards the users and agents were deleted from MongoDB by their exact ids. No seed data was modified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: E2E_BASE_URL=<preview> E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... python -m pytest tests/e2e/test_iteration2_retest.py -n 0 -q. Its lockout test locks out its own TEST user, so it cannot log in afterwards. Use a separate user for UI tests. The CountrySelect option name format is 'Germany (DE)'. Click it without force after scroll_into_view_if_needed. Words containing 'censor' on pages come from the disclaimer ('never establishes blocking or censorship'), not from claims. There is no user-delete API, so clean up test users in mongo by id."
+}

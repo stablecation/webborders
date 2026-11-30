@@ -57,7 +57,7 @@ const AccountMenu = () => {
         <DropdownMenuItem data-testid="nav-link-account" onSelect={() => navigate("/account")}><UserRound className="mr-2 h-4 w-4" /> {t("nav.account")}</DropdownMenuItem>
         {user.role === "admin" && <DropdownMenuItem data-testid="nav-link-admin" onSelect={() => navigate("/admin")}><ShieldCheck className="mr-2 h-4 w-4" /> {t("nav.admin")}</DropdownMenuItem>}
         <DropdownMenuSeparator />
-        <DropdownMenuItem data-testid="nav-logout" onSelect={async () => { await logout(); navigate("/"); }}><LogOut className="mr-2 h-4 w-4" /> {t("nav.logout")}</DropdownMenuItem>
+        <DropdownMenuItem data-testid="nav-logout" onSelect={async () => { navigate("/"); await logout(); }}><LogOut className="mr-2 h-4 w-4" /> {t("nav.logout")}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

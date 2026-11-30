@@ -40,6 +40,10 @@ async def create_agent(body: AgentCreate, user: UserDoc = Depends(current_user))
         "location_source": "self_declared",
     }
     await db.agents.insert_one(doc)
+    active_ids = [a["_id"] async for a in db.agents.find({"owner_id": user.id, "status": {"$ne": "revoked"}}, {"_id": 1}).sort([("created_at", 1), ("_id", 1)])]
+    if doc["_id"] not in active_ids[:settings.max_agents_per_user]:
+        await db.agents.update_one({"_id": doc["_id"]}, {"$set": {"status": "revoked", "revoked_at": utcnow()}})
+        raise HTTPException(status_code=409, detail=f"You can have at most {settings.max_agents_per_user} active agents. Revoke one first.")
     return {"agent": AgentDoc.from_mongo(doc).owner_view(), "key": key,
             "notice": "Copy this key now. It is stored only as a hash and cannot be shown again."}
 
