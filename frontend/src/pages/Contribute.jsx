@@ -136,7 +136,12 @@ export default function Contribute() {
         description="WebBorders is built so that small contributions matter: one agent adds a vantage point, one file adds a service, one pull request improves the methodology."
         actions={user !== null && <Button asChild data-testid={user ? "contribute-my-agents" : "contribute-create-account"}><Link to={user ? "/account" : "/register"}>{user ? "Open My agents" : "Create a contributor account"}</Link></Button>}
       />
-      <div className="mt-6"><RepoLinks /></div>
+      <section aria-labelledby="github-contributions" className="mt-6">
+        <h2 id="github-contributions" className="mb-2 text-xl font-semibold">Contribute on GitHub</h2>
+        <p className="mb-4 max-w-3xl text-sm text-muted-foreground">Choose a good first issue and comment to claim it. Follow the contribution guide, then open a pull request linking the issue and explain how you checked your change.</p>
+        <RepoLinks />
+        {REPOSITORY_PUBLISHED && <a className="wb-link mt-3 inline-block text-sm" href={repoLink("/blob/main/CONTRIBUTING.md")}>Read the contribution guide</a>}
+      </section>
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
         {[[Radio, "Run an agent", "Add real coverage from your network in about five minutes.", "#agent"],
           [Code2, "Add a service", "Write a short adapter file describing a public endpoint.", "#adapter"],
