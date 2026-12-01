@@ -1,6 +1,6 @@
 import uuid
 
-from tests.conftest import WEB
+from tests.conftest import WEB, sign_up
 from webborders.timeutil import utcnow
 
 
@@ -90,8 +90,8 @@ def test_account_rules(client, user_client):
 def test_admin_can_suspend_and_reinstate(client, agent_key):
     public_id = client.get("/api/v1/me/agents").json()["items"][0]["public_id"]
     client.post("/api/auth/logout", headers=WEB)
-    login = client.post("/api/auth/login", json={"email": "admin@example.org", "password": "pytest-admin-password"}, headers=WEB)
-    assert login.status_code == 200 and login.json()["role"] == "admin"
+    sign_up(client, "admin@example.org")
+    assert client.get("/api/auth/me").json()["role"] == "admin"
     assert client.post(f"/api/v1/admin/agents/{public_id}/suspend", json={"reason": "test"}, headers=WEB).status_code == 200
     assert client.get("/api/v1/agent/tasks", headers={"Authorization": f"Bearer {agent_key}"}).status_code == 403
     assert client.post(f"/api/v1/admin/agents/{public_id}/reinstate", headers=WEB).status_code == 200
@@ -99,10 +99,9 @@ def test_admin_can_suspend_and_reinstate(client, agent_key):
     client.post("/api/auth/logout", headers=WEB)
 
 
-def test_login_lockout_and_errors(client):
-    payload = {"email": "nobody@example.org", "password": "wrong"}
-    codes = [client.post("/api/auth/login", json=payload, headers=WEB).status_code for _ in range(6)]
-    assert codes[:5] == [401] * 5 and codes[5] == 429
+def test_password_endpoints_are_disabled(client):
+    for path in ("login", "register"):
+        assert client.post(f"/api/auth/{path}", json={}, headers=WEB).status_code == 404
 
 
 def test_exports_and_feeds(client):

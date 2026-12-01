@@ -124,3 +124,18 @@ Afterwards:
 - Old commits stay reachable by hash on GitHub until they are garbage-collected, and in every existing clone or fork. Ask GitHub Support to remove cached views and dangling commits if that matters.
 - Delete other branches and tags that still point at the old history.
 - A hosted development workspace that still holds the old history cannot push to the rewritten branch. Save from it to a separate branch (for example `workspace`) and bring changes into `main` with a pull request that contains only source files.
+
+## GitHub account sign-in
+
+Register a GitHub OAuth App for your instance. For the hosted site use
+`https://webborders.onrender.com` as its homepage and
+`https://webborders.onrender.com/api/auth/github/callback` as its callback.
+Configure GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in the backend environment
+before deploying. Set PUBLIC_BASE_URL to the public origin or use Render's
+RENDER_EXTERNAL_URL. Serve the frontend and API on the same origin.
+
+Existing users with an active session can open Account → Settings → Connect GitHub
+using the same verified primary email. This preserves their agent keys and role.
+For a signed-out legacy user, an operator must verify ownership of both accounts
+before binding the numeric GitHub ID (stored as a string in users.github_id)
+to the existing record. Pre-link the administrator before rollout.

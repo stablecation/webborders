@@ -17,7 +17,8 @@ class _State:
 state = _State()
 
 INDEXES: dict[str, list[IndexModel]] = {
-    "users": [IndexModel([("email", ASCENDING)], name="email_unique", unique=True)],
+    "users": [IndexModel([("email", ASCENDING)], name="email_unique", unique=True),
+              IndexModel([("github_id", ASCENDING)], unique=True, sparse=True)],
     "sessions": [
         IndexModel([("expires_at", ASCENDING)], name="ttl", expireAfterSeconds=0),
         IndexModel([("user_id", ASCENDING)], name="user"),

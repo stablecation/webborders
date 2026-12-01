@@ -6,8 +6,8 @@ import { AuthProvider, useAuth } from "../AuthContext";
 jest.mock("@/lib/api", () => ({ api: { get: jest.fn(), post: jest.fn() } }));
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-describe("AuthContext.register", () => {
-  it("never signs in or tries the login endpoint, so new and existing addresses look the same", async () => {
+describe("AuthContext", () => {
+  it("marks an expired session as signed out", async () => {
     api.get.mockRejectedValue(new Error("401"));
     api.post.mockImplementation((path) => (path === "/auth/register" ? Promise.resolve({ status: 202, data: { ok: true } }) : Promise.reject(new Error("401"))));
     let auth;
@@ -19,15 +19,7 @@ describe("AuthContext.register", () => {
     await act(async () => {
       root.render(<AuthProvider><Probe /></AuthProvider>);
     });
-    api.post.mockClear();
-
-    let result;
-    await act(async () => {
-      result = await auth.register("someone@example.org", "a-long-password");
-    });
-
-    expect(result).toBeNull();
-    expect(api.post.mock.calls).toEqual([["/auth/register", { email: "someone@example.org", password: "a-long-password" }]]);
+    expect(api.post).toHaveBeenCalledWith("/auth/refresh");
     expect(auth.user).toBe(false);
     act(() => root.unmount());
   });

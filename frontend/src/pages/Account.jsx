@@ -18,6 +18,7 @@ import { CountrySelect } from "@/components/common/Filters";
 import { VantageBadge } from "@/components/common/VantageBadge";
 import { useApi } from "@/hooks/useApi";
 import { useAuth } from "@/context/AuthContext";
+import { API_BASE } from "@/lib/config";
 import { api, formatApiError } from "@/lib/api";
 import { formatDateTime, timeAgo } from "@/lib/status";
 import { agentCommands } from "@/pages/Contribute";
@@ -273,7 +274,7 @@ export default function Account() {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const [secret, setSecret] = useState(null);
-  const tab = params.get("tab") === "webhooks" ? "webhooks" : "agents";
+  const tab = ["webhooks", "settings"].includes(params.get("tab")) ? params.get("tab") : "agents";
   return (
     <div className="wb-container">
       <PageHeader eyebrow="Contributor account" title="My agents and alerts" description={`Signed in as ${user.email}. Your email is private and never shown publicly.`} />
@@ -282,7 +283,9 @@ export default function Account() {
         <TabsList>
           <TabsTrigger value="agents" data-testid="account-tab-agents"><KeyRound className="mr-1.5 h-4 w-4" /> Agents</TabsTrigger>
           <TabsTrigger value="webhooks" data-testid="account-tab-webhooks"><Webhook className="mr-1.5 h-4 w-4" /> Webhooks</TabsTrigger>
+          <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
+        <TabsContent value="settings" className="mt-6"><Panel title="Sign-in settings"><p>{user.email}</p>{user.github_login ? <p>Connected to GitHub as @{user.github_login}</p> : <Button asChild><a href={API_BASE + "/auth/github"}>Connect GitHub</a></Button>}</Panel></TabsContent>
         <TabsContent value="agents" className="mt-6"><AgentsTab onSecret={setSecret} /></TabsContent>
         <TabsContent value="webhooks" className="mt-6"><WebhooksTab onSecret={setSecret} /></TabsContent>
       </Tabs>

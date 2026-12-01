@@ -1,5 +1,10 @@
 import os
 import uuid
+from unittest.mock import AsyncMock, patch
+from urllib.parse import parse_qs, urlparse
+
+os.environ["GITHUB_CLIENT_ID"] = "test-client"
+os.environ["GITHUB_CLIENT_SECRET"] = "test-secret"
 
 TEST_DB = f"webborders_pytest_{uuid.uuid4().hex[:8]}"
 os.environ["DB_NAME"] = TEST_DB
@@ -28,12 +33,17 @@ PASSWORD = "correct-horse-battery"
 
 
 def sign_up(client, email=None, password=PASSWORD) -> str:
-    """Registration never signs in, so a new account logs in explicitly. Cookies live on the shared client."""
+    client.cookies.clear()
     email = email or f"pytest-{uuid.uuid4().hex[:8]}@example.org"
-    response = client.post("/api/auth/register", json={"email": email, "password": password}, headers=WEB)
-    assert response.status_code == 202, response.text
-    response = client.post("/api/auth/login", json={"email": email, "password": password}, headers=WEB)
-    assert response.status_code == 200, response.text
+    github_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, email).int)
+    if email == "admin@example.org":
+        with MongoClient(os.environ["MONGO_URL"]) as mongo:
+            mongo[TEST_DB].users.update_one({"email": email}, {"$set": {"github_id": github_id}})
+    start = client.get("/api/auth/github", follow_redirects=False)
+    state = parse_qs(urlparse(start.headers["location"]).query)["state"][0]
+    with patch("webborders.github_login.identity", AsyncMock(return_value=(github_id, "test-user", email))):
+        result = client.get("/api/auth/github/callback", params={"state": state, "code": "test"}, follow_redirects=False)
+    assert result.headers["location"] == "/account"
     return email
 
 
