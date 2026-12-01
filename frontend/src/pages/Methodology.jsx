@@ -57,7 +57,7 @@ export default function Methodology() {
   const { data: m } = useApi("/v1/methodology");
   return (
     <div className="wb-container">
-      <PageHeader eyebrow={`Methodology ${m ? `v${m.version}` : ""}`} title="Methodology and transparency" description="How a raw connectivity test becomes a status on the map, which values are configurable, and what WebBorders deliberately does not claim." />
+      <PageHeader eyebrow={`Methodology ${m ? `v${m.version}` : ""}`} title="Methodology and transparency" description="How a raw connectivity test becomes a status on the map, which values are configurable, and what NetLens deliberately does not claim." />
       <div className="mt-6 grid gap-10 lg:grid-cols-[220px_1fr]">
         <nav className="hidden lg:block" aria-label="On this page">
           <ul className="sticky top-24 space-y-2 text-sm">
@@ -93,7 +93,7 @@ export default function Methodology() {
             <p>Each agent may submit at most {m?.agent_max_measurements_per_hour ?? "–"} measurements per hour, and measurements older than {m?.max_measurement_age_hours ?? "–"} hours are refused. Moderators can suspend an agent, which excludes all of its measurements from every aggregate.</p>
           </Section>
           <Section id="claims" title="6. Observations, not explanations">
-            <p>WebBorders reports what was observed: for example “TCP connection reset for 9 of 10 measurements”. It never labels a service as government-blocked or censored on the basis of failed connectivity tests. Outages, routing incidents, misconfiguration, rate limiting and deliberate interference can all look identical from one vantage point. Attributing a cause requires corroborating evidence from independent sources, such as OONI's web connectivity data, operator statements or legal documents.</p>
+            <p>NetLens reports what was observed: for example “TCP connection reset for 9 of 10 measurements”. It never labels a service as government-blocked or censored on the basis of failed connectivity tests. Outages, routing incidents, misconfiguration, rate limiting and deliberate interference can all look identical from one vantage point. Attributing a cause requires corroborating evidence from independent sources, such as OONI's web connectivity data, operator statements or legal documents.</p>
           </Section>
           <Section id="privacy" title="7. Privacy">
             <p>Volunteer IP addresses are never stored. Rate limiting uses a keyed hash of the address that rotates daily. Agents are published only under random pseudonymous ids with country, network type and hour-rounded activity. Agent keys are stored as SHA-256 hashes. Measurements contain only the resolved addresses of the public service, never of the volunteer.</p>

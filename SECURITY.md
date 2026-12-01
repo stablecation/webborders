@@ -12,7 +12,7 @@ Security fixes are made on the `main` branch and the latest release.
 
 ## Threat model
 
-WebBorders accepts data from anonymous volunteers on the open internet and makes outbound requests on behalf of users (webhooks). The main risks and their mitigations:
+NetLens accepts data from anonymous volunteers on the open internet and makes outbound requests on behalf of users (webhooks). The main risks and their mitigations:
 
 ### Untrusted measurements
 
@@ -41,7 +41,7 @@ Rate limits, registration limits and login throttling are keyed by the client ad
 - The client is the entry written by the outermost trusted proxy, `TRUSTED_PROXY_HOPS` positions from the right. Entries further left are client-supplied and are never used.
 - If the header is missing, shorter than `TRUSTED_PROXY_HOPS` or contains anything that is not an IP address, the backend falls back to the connecting address. It never falls back to the leftmost entry.
 - `X-Real-IP`, `Forwarded`, `X-Forwarded-Host` and `X-Forwarded-Proto` are not used for any decision.
-- If the ASGI server has already replaced the connecting address from forwarded headers (uvicorn does this for loopback peers unless it is started with `--no-proxy-headers`), the real peer can no longer be checked. WebBorders then believes neither the replaced address nor the header: such requests share one rate-limit identity that a client cannot choose, and a warning is logged. The bundled image starts uvicorn with `--no-proxy-headers`.
+- If the ASGI server has already replaced the connecting address from forwarded headers (uvicorn does this for loopback peers unless it is started with `--no-proxy-headers`), the real peer can no longer be checked. NetLens then believes neither the replaced address nor the header: such requests share one rate-limit identity that a client cannot choose, and a warning is logged. The bundled image starts uvicorn with `--no-proxy-headers`.
 - The configuration is validated at start-up. Ranges broader than `/8` (IPv4) or `/16` (IPv6), such as `0.0.0.0/0`, are refused.
 - **Admin → Deployment** shows how the current request was resolved and sends a request with a forged `X-Forwarded-For` header to confirm it is ignored. `tests/e2e/test_security_e2e.py` runs the same check against a deployed instance.
 
@@ -64,7 +64,7 @@ Setting `TRUSTED_PROXY_HOPS` higher than the number of proxies that really appen
 - `POST /api/auth/register` returns the same `202` response whether the address is new or already registered, never signs in and never changes an existing account. Both paths do the same password hashing work.
 - `POST /api/auth/login` returns the same `401` response for an unknown address and for a wrong password, and performs a password check in both cases.
 
-**Limitation.** WebBorders does not verify email ownership. Someone who registers an address and then tries to sign in with the password they chose can still infer whether the address was registered before. Registration limits (`REGISTRATIONS_PER_IP_PER_HOUR`) and login throttling slow this down but do not remove it. Closing it completely needs email verification, which requires an outbound mail service (see [ROADMAP.md](ROADMAP.md)).
+**Limitation.** NetLens does not verify email ownership. Someone who registers an address and then tries to sign in with the password they chose can still infer whether the address was registered before. Registration limits (`REGISTRATIONS_PER_IP_PER_HOUR`) and login throttling slow this down but do not remove it. Closing it completely needs email verification, which requires an outbound mail service (see [ROADMAP.md](ROADMAP.md)).
 
 ### Browser security headers
 

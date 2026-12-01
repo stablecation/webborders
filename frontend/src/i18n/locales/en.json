@@ -70,6 +70,6 @@
   "common": {
     "insufficient_hint": "No country status is shown until at least {min} measurements exist in the last {hours}h.",
     "observation_disclaimer": "These are observations, not explanations. A failed test alone never establishes blocking or censorship.",
-    "no_demo": "All figures on this page are real measurements. WebBorders never shows demo or simulated data."
+    "no_demo": "All figures on this page are real measurements. NetLens never shows demo or simulated data."
   }
 }

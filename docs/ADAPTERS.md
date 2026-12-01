@@ -1,6 +1,6 @@
 # Writing a service adapter
 
-An adapter tells WebBorders which public endpoint of a service volunteers may measure and what a healthy response looks like. It is one small Python file. You do not need to know FastAPI, MongoDB or React.
+An adapter tells NetLens which public endpoint of a service volunteers may measure and what a healthy response looks like. It is one small Python file. You do not need to know FastAPI, MongoDB or React.
 
 ## 1. Pick an endpoint
 

@@ -1,6 +1,6 @@
 # Self-hosting
 
-WebBorders runs anywhere Docker runs. It has no external service dependencies beyond the public targets it measures.
+NetLens runs anywhere Docker runs. It has no external service dependencies beyond the public targets it measures.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ With Docker Compose, `TRUSTED_PROXIES` is set for you to the fixed address of th
 
 Each proxy must **append** to `X-Forwarded-For` (the default for nginx, Caddy, Traefik and the common CDNs). If the header is shorter than the hop count or malformed, the backend falls back to the connecting address, which is safe but puts all visitors in one rate-limit bucket. A hop count that is too high is unsafe, because visitors could then forge their address.
 
-Without Compose, run uvicorn with `--no-proxy-headers` (as `backend/Dockerfile` does) so that only WebBorders interprets forwarded headers, and set `TRUSTED_PROXIES` to your proxy's address (for a proxy on the same host: `127.0.0.1`). By default uvicorn rewrites the address of loopback connections itself, before WebBorders can check them. WebBorders does not believe a rewritten address: those requests share one rate-limit identity until you add the flag, and the deployment check reports it.
+Without Compose, run uvicorn with `--no-proxy-headers` (as `backend/Dockerfile` does) so that only NetLens interprets forwarded headers, and set `TRUSTED_PROXIES` to your proxy's address (for a proxy on the same host: `127.0.0.1`). By default uvicorn rewrites the address of loopback connections itself, before NetLens can check them. NetLens does not believe a rewritten address: those requests share one rate-limit identity until you add the flag, and the deployment check reports it.
 
 **Verify it:** sign in as the owner and open **Admin → Deployment**. It shows the address your request was attributed to (it must be your own public IP, not a proxy's) and tests that a forged `X-Forwarded-For` header is ignored.
 

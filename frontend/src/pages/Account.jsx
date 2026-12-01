@@ -172,7 +172,7 @@ const CreateWebhookDialog = ({ open, setOpen, onCreated }) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-xl" data-testid="create-webhook-dialog">
-        <DialogHeader><DialogTitle>New alert webhook</DialogTitle><DialogDescription>WebBorders sends a signed JSON POST when a matching service changes status. Leave filters empty to receive everything.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>New alert webhook</DialogTitle><DialogDescription>NetLens sends a signed JSON POST when a matching service changes status. Leave filters empty to receive everything.</DialogDescription></DialogHeader>
         <form className="space-y-4" onSubmit={submit}>
           <div className="space-y-2"><Label htmlFor="wh-url">HTTPS endpoint</Label><Input id="wh-url" type="url" required placeholder="https://hooks.example.org/webborders" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} data-testid="webhook-url-input" /></div>
           <div className="space-y-2"><Label htmlFor="wh-desc">Description (optional)</Label><Input id="wh-desc" maxLength={80} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} data-testid="webhook-description-input" /></div>

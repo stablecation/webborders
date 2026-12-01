@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "webborders-agent"
 version = "0.1.0"
-description = "Volunteer monitoring agent for WebBorders: low-frequency, non-invasive availability checks of approved public endpoints."
+description = "Volunteer monitoring agent for NetLens: low-frequency, non-invasive availability checks of approved public endpoints."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.9"

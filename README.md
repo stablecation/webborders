@@ -1,10 +1,10 @@
-# [WebBorders](https://webborders.onrender.com/)
+# [NetLens](https://netlens.me/)
 
 **One internet. Different experiences. Know the difference.**
 
-WebBorders is an open-source, self-hostable platform that measures how websites, APIs and digital services behave from different countries and networks. Volunteers run a small, auditable monitoring agent; the server validates every measurement, aggregates them per service, country and network type, and publishes the results on a public dashboard, a world map and an open REST API.
+NetLens is an open-source, self-hostable platform that measures how websites, APIs and digital services behave from different countries and networks. Volunteers run a small, auditable monitoring agent; the server validates every measurement, aggregates them per service, country and network type, and publishes the results on a public dashboard, a world map and an open REST API.
 
-WebBorders reports **observations, not explanations**. A failed connection can be an outage, a routing problem, a misconfiguration or deliberate interference, and from a single vantage point these look the same. The platform never labels a result as censorship or government blocking.
+NetLens reports **observations, not explanations**. A failed connection can be an outage, a routing problem, a misconfiguration or deliberate interference, and from a single vantage point these look the same. The platform never labels a result as censorship or government blocking.
 
 - Code licence: [Apache-2.0](LICENSE)
 - Data licence for exports: CC-BY-4.0 by default (configurable with `DATA_LICENSE`)
@@ -28,16 +28,16 @@ WebBorders reports **observations, not explanations**. A failed connection can b
 - **Corroboration is visible.** A status is marked *corroborated* only when agents from at least two different contributors agree; otherwise it is labelled *single vantage*.
 - **Volunteer privacy.** Volunteer IP addresses are never stored in measurements or shown anywhere. Rate limiting uses a keyed hash. Public agent records are pseudonymous and their timestamps rounded to the hour.
 
-## How WebBorders differs from OONI and RIPE Atlas
+## How NetLens differs from OONI and RIPE Atlas
 
-| | OONI | RIPE Atlas | WebBorders |
+| | OONI | RIPE Atlas | NetLens |
 | --- | --- | --- | --- |
 | Primary question | Is there network interference or censorship? | How does Internet infrastructure (routing, DNS, latency) behave? | Do specific everyday services work for people in this country and network type, right now? |
 | Unit of measurement | URL test lists, protocol-specific nettests | Pings, traceroutes, DNS, TLS to arbitrary targets | Reviewed *service adapters* (one small Python file per service) with stage-by-stage evidence |
 | Interpretation | Anomaly and confirmed-blocking detection | Raw infrastructure data | Availability status only, with explicit "observation, not explanation" framing |
 | Deployment | Central project with mobile/desktop probes | Hardware/software probes, credit system | Anyone can self-host the whole platform with Docker Compose |
 
-WebBorders complements these projects. Where a status change needs explaining, OONI's interference research and RIPE Atlas' infrastructure data are the right next step (see [ROADMAP.md](ROADMAP.md) for planned links).
+NetLens complements these projects. Where a status change needs explaining, OONI's interference research and RIPE Atlas' infrastructure data are the right next step (see [ROADMAP.md](ROADMAP.md) for planned links).
 
 ## Quick start (Docker Compose)
 

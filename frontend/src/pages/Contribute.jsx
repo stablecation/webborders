@@ -133,7 +133,7 @@ export default function Contribute() {
       <PageHeader
         eyebrow="Contribute"
         title="Help map how the internet really behaves"
-        description="WebBorders is built so that small contributions matter: one agent adds a vantage point, one file adds a service, one pull request improves the methodology."
+        description="NetLens is built so that small contributions matter: one agent adds a vantage point, one file adds a service, one pull request improves the methodology."
         actions={user !== null && <Button asChild data-testid={user ? "contribute-my-agents" : "contribute-create-account"}><Link to={user ? "/account" : "/login"}>{user ? "Open My agents" : "Sign in with GitHub"}</Link></Button>}
       />
       <section aria-labelledby="github-contributions" className="mt-6">
@@ -177,7 +177,7 @@ export default function Contribute() {
             <CodeBlock code={ADAPTER_SNIPPET} language="python" copyTestId="adapter-snippet-copy" />
             <div className="space-y-3 text-sm text-muted-foreground">
               <p>Copy an existing adapter, change the fields, then run <code className="rounded bg-muted px-1 font-mono text-xs">pytest backend/tests/test_adapters.py</code>.</p>
-              <p>Targets must be public HTTPS endpoints that are cheap to fetch (robots.txt, status or health endpoints, small pages). The operator of the service should not notice WebBorders traffic.</p>
+              <p>Targets must be public HTTPS endpoints that are cheap to fetch (robots.txt, status or health endpoints, small pages). The operator of the service should not notice NetLens traffic.</p>
               <p>Pick a <em>body marker</em>: a short string the genuine response always contains, so block pages and captive portals are recognised as unexpected content.</p>
               <Link to="/docs/adapters" className="wb-link inline-flex items-center gap-1" data-testid="contribute-adapter-guide"><BookOpen className="h-4 w-4" /> Full adapter guide</Link>
             </div>

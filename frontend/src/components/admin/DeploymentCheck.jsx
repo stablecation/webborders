@@ -51,7 +51,7 @@ export const DeploymentCheck = () => {
         {state.probe ? (
           <Verdict ok={!state.probe.spoofable && !state.probe.server_rewrote_peer} testId="deployment-spoof-verdict">
             {state.probe.spoofable && "A forged X-Forwarded-For header was believed. Lower TRUSTED_PROXY_HOPS or tighten TRUSTED_PROXIES."}
-            {!state.probe.spoofable && state.probe.server_rewrote_peer && "A forged X-Forwarded-For header was not believed, but the ASGI server replaced the connecting address before WebBorders could check it, so such requests share one rate-limit identity. Start uvicorn with --no-proxy-headers."}
+            {!state.probe.spoofable && state.probe.server_rewrote_peer && "A forged X-Forwarded-For header was not believed, but the ASGI server replaced the connecting address before NetLens could check it, so such requests share one rate-limit identity. Start uvicorn with --no-proxy-headers."}
             {!state.probe.spoofable && !state.probe.server_rewrote_peer && "A forged X-Forwarded-For header sent by this browser was ignored."}
           </Verdict>
         ) : <p className="text-sm text-muted-foreground" data-testid="deployment-spoof-verdict">The forged-header test could not run from this browser.</p>}

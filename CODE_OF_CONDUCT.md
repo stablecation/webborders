@@ -28,10 +28,10 @@ Examples of unacceptable behaviour:
 
 ## Project-specific expectations
 
-WebBorders volunteers may live in places where running network measurements carries personal risk. In addition to the standards above:
+NetLens volunteers may live in places where running network measurements carries personal risk. In addition to the standards above:
 
 - Never try to identify, locate or contact the person behind an agent.
-- Do not use WebBorders data to make accusations against people, organisations or governments. Present observations as observations.
+- Do not use NetLens data to make accusations against people, organisations or governments. Present observations as observations.
 - Only run agents on networks you are allowed to use, and only against the reviewed targets.
 
 ## Enforcement responsibilities

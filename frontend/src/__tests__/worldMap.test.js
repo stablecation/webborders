@@ -36,9 +36,9 @@ describe("WorldMap WebGL compatibility", () => {
 
   it("keeps the surrounding page usable when map initialization throws", () => {
     maplibregl.Map.mockImplementation(() => { throw new Error("Failed to initialize WebGL"); });
-    act(() => root.render(<><h1>WebBorders</h1><WorldMap /></>));
+    act(() => root.render(<><h1>NetLens</h1><WorldMap /></>));
 
-    expect(host.querySelector("h1").textContent).toBe("WebBorders");
+    expect(host.querySelector("h1").textContent).toBe("NetLens");
     const fallback = host.querySelector('[data-testid="map-unavailable"]');
     expect(fallback).not.toBeNull();
     expect(fallback.querySelector("a").getAttribute("href")).toBe("/countries");

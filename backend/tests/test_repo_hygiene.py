@@ -31,7 +31,7 @@ def test_scanner_detects_leaked_secrets(checker, tmp_path):
     (tmp_path / ".env.example").write_text("JWT_SECRET=\nADMIN_PASSWORD=\n")
     (tmp_path / "id.pem").write_text("-----BEGIN " + "PRIVATE KEY-----\n")
     findings = "\n".join(checker.scan(tmp_path))
-    for expected in ("notes.md:1: WebBorders agent key", "session.txt:1: JSON Web Token", "deploy.yml:2: secret with a literal value",
+    for expected in ("notes.md:1: NetLens agent key", "session.txt:1: JSON Web Token", "deploy.yml:2: secret with a literal value",
                      ".env: private file", "id.pem: private file"):
         assert expected in findings
     assert ".env.example" not in findings and "deploy.yml:3" not in findings

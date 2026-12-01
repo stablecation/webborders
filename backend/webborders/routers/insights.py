@@ -196,8 +196,8 @@ async def alerts_rss():
         )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
-        f"<title>WebBorders availability changes</title><link>{escape(base)}/alerts</link>"
-        "<description>Significant availability changes observed by WebBorders agents. Observations, not explanations.</description>"
+        f"<title>NetLens availability changes</title><link>{escape(base)}/alerts</link>"
+        "<description>Significant availability changes observed by NetLens agents. Observations, not explanations.</description>"
         + "".join(items) + "</channel></rss>"
     )
     return Response(content=xml, media_type="application/rss+xml; charset=utf-8")

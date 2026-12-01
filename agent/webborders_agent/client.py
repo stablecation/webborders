@@ -22,7 +22,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class ApiClient:
-    """Talks to a WebBorders server. Never follows redirects, so the agent key cannot leak to another host."""
+    """Talks to a NetLens server. Never follows redirects, so the agent key cannot leak to another host."""
 
     def __init__(self, server: str, key: str | None = None, allow_insecure: bool = False, timeout: float = 20.0):
         parts = urlsplit(server)

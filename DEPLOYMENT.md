@@ -1,4 +1,4 @@
-# Deploying WebBorders
+# Deploying NetLens
 
 Three supported ways to run a public instance:
 
@@ -79,7 +79,7 @@ To use Atlas instead of the bundled MongoDB, set `MONGO_URL` for the backend ser
 
 ## GitHub Pages
 
-GitHub Pages can only host static files on `*.github.io` (or a custom domain), while the API would live on another origin. That breaks WebBorders in three ways:
+GitHub Pages can only host static files on `*.github.io` (or a custom domain), while the API would live on another origin. That breaks NetLens in three ways:
 
 1. Session cookies are `SameSite=Lax`, so sign-in, the account area and moderation stop working. Relaxing this to `SameSite=None` would weaken the CSRF protection and is not offered.
 2. The page's Content-Security-Policy allows connections to its own origin and the configured API origin only, and client-side routes such as `/services/wikipedia` return 404 on Pages when opened directly.
@@ -101,7 +101,7 @@ History rewriting is destructive, does not guarantee privacy, and is independent
 git clone https://github.com/stablecation/webborders.git && cd webborders
 git checkout --orphan clean
 git add -A
-git commit -m "WebBorders 0.1.0"
+git commit -m "NetLens 0.1.0"
 git branch -M clean main
 git push --force origin main
 ```
@@ -128,8 +128,8 @@ Afterwards:
 ## GitHub account sign-in
 
 Register a GitHub OAuth App for your instance. For the hosted site use
-`https://webborders.onrender.com` as its homepage and
-`https://webborders.onrender.com/api/auth/github/callback` as its callback.
+`https://netlens.me` as its homepage and
+`https://netlens.me/api/auth/github/callback` as its callback.
 Configure GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in the backend environment
 before deploying. Set PUBLIC_BASE_URL to the public origin or use Render's
 RENDER_EXTERNAL_URL. Serve the frontend and API on the same origin.

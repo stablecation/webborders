@@ -441,7 +441,7 @@ Acceptance criteria:
 
 - [ ] Link built from the service's homepage domain and the country code; no data copied from OONI
 - [ ] Clearly labelled as an external resource with its own methodology
-- [ ] No change to WebBorders status or wording
+- [ ] No change to NetLens status or wording
 
 Start in: `frontend/src/pages/ServiceDetail.jsx`, `frontend/src/pages/CountryDetail.jsx`
 

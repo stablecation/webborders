@@ -23,7 +23,7 @@ def _env_bool(name: str) -> bool:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="webborders-agent", description="WebBorders volunteer monitoring agent")
+    parser = argparse.ArgumentParser(prog="webborders-agent", description="NetLens volunteer monitoring agent")
     parser.add_argument("--version", action="version", version=f"webborders-agent {__version__}")
     parser.add_argument("-v", "--verbose", action="store_true", help="verbose logging")
     sub = parser.add_subparsers(dest="command", required=True)
