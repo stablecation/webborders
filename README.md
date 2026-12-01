@@ -1,5 +1,4 @@
-# [NetLens](https://netlens.me/)
-Formerely WebBorders
+# [NetLens - Formerly WebBorders](https://netlens.me/)
 **One internet. Different experiences. Know the difference.**
 
 NetLens is an open-source, self-hostable platform that measures how websites, APIs and digital services behave from different countries and networks. Volunteers run a small, auditable monitoring agent; the server validates every measurement, aggregates them per service, country and network type, and publishes the results on a public dashboard, a world map and an open REST API.
