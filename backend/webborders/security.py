@@ -162,7 +162,7 @@ def request_client(request: Request) -> ClientAddress:
     if server_rewrote_peer(request):
         # Nothing about this request can be verified, so the rewritten address is not believed either:
         # all such requests share one identity that a client cannot choose.
-        client = ClientAddress(UNVERIFIED_CLIENT, "peer", "the ASGI server replaced the connecting address before WebBorders could check it")
+        client = ClientAddress(UNVERIFIED_CLIENT, "peer", "the ASGI server replaced the connecting address before NetLens could check it")
         warning = ("The ASGI server replaced the connecting address from forwarded headers. Such requests cannot be attributed "
                    "and share one rate-limit identity. Start uvicorn with --no-proxy-headers.")
     else:

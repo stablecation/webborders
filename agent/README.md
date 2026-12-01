@@ -1,6 +1,6 @@
 # webborders-agent
 
-Volunteer monitoring agent for [WebBorders](../README.md). Standard library only, Python 3.9+.
+Volunteer monitoring agent for [NetLens](../README.md). Standard library only, Python 3.9+.
 
 ```bash
 pip install .

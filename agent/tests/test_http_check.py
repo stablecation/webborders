@@ -30,7 +30,7 @@ def _run(payload: bytes, ctx):
 def test_request_is_minimal_and_identifies_agent():
     raw = build_request("GET", "example.org", "/robots.txt").decode()
     assert raw.startswith("GET /robots.txt HTTP/1.1\r\nHost: example.org\r\n")
-    assert "WebBordersAgent/" in raw and "Cookie" not in raw
+    assert "NetLensAgent/" in raw and "Cookie" not in raw
 
 
 def test_successful_response_with_marker():

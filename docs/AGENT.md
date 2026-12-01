@@ -1,16 +1,16 @@
 # Monitoring agent
 
-The WebBorders agent is a small Python package (standard library only, Python 3.9+) that measures reviewed public endpoints and reports the results to a WebBorders server.
+The NetLens agent is a small Python package (standard library only, Python 3.9+) that measures reviewed public endpoints and reports the results to a NetLens server.
 
 ## Before you start
 
 - Only run the agent on a network you are allowed to use. Some networks forbid automated traffic.
-- Consider your personal risk. The agent only contacts well-known public services and the WebBorders server, but in some places any measurement activity can attract attention.
+- Consider your personal risk. The agent only contacts well-known public services and the NetLens server, but in some places any measurement activity can attract attention.
 - The server never publishes your IP address. Your agent is shown publicly only by a pseudonymous ID, its declared country and network type.
 
 ## 1. Get a key
 
-Create an account on the WebBorders instance, open **My agents → New agent key**, and declare the country and network type the agent runs in. Choose *Cloud / datacenter / VPS* for servers; those results are reported in the separate datacenter layer. The key (`wbk_…`) is shown once.
+Create an account on the NetLens instance, open **My agents → New agent key**, and declare the country and network type the agent runs in. Choose *Cloud / datacenter / VPS* for servers; those results are reported in the separate datacenter layer. The key (`wbk_…`) is shown once.
 
 ## 2. Install and run
 

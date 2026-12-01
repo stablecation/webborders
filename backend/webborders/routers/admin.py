@@ -41,9 +41,9 @@ async def deployment_check(request: Request):
     rewritten = server_rewrote_peer(request)
     notes = settings.deployment_notes()
     if rewritten:
-        notes.append("The ASGI server replaced the connecting address from forwarded headers before WebBorders could check it "
+        notes.append("The ASGI server replaced the connecting address from forwarded headers before NetLens could check it "
                      "against TRUSTED_PROXIES. Such requests are not attributed to any address and share one rate-limit identity. "
-                     "Start uvicorn with --no-proxy-headers so that only WebBorders interprets forwarded headers.")
+                     "Start uvicorn with --no-proxy-headers so that only NetLens interprets forwarded headers.")
     return {
         "client": {
             "resolved": client.ip, "source": client.source, "reason": client.reason,

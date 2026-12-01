@@ -23,7 +23,10 @@ export const Brand = () => (
     <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-primary/40 bg-primary/10">
       <Globe2 className="h-4 w-4 text-primary" aria-hidden="true" />
     </span>
-    <span className="font-display text-base font-bold tracking-tight">WebBorders</span>
+    <span className="flex flex-col leading-tight">
+      <span className="font-display text-base font-bold tracking-tight">NetLens</span>
+      <span className="whitespace-nowrap text-[10px] font-medium text-muted-foreground">Previously WebBorders</span>
+    </span>
   </Link>
 );
 
@@ -77,7 +80,7 @@ const MobileMenu = () => {
         <Button variant="ghost" size="icon" className="lg:hidden" data-testid="nav-mobile-menu" aria-label="Open menu"><Menu /></Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-72">
-        <SheetHeader><SheetTitle>WebBorders</SheetTitle></SheetHeader>
+        <SheetHeader><SheetTitle>NetLens</SheetTitle></SheetHeader>
         <nav className="mt-6 flex flex-col gap-1">
           {links.map(([key, to]) => (
             <NavLink key={key} to={to} className={linkClass} onClick={() => setOpen(false)} data-testid={`mobile-nav-${key}`}>{t(`nav.${key}`)}</NavLink>

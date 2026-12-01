@@ -119,7 +119,7 @@ async def deliver(hook: dict, event_type: str, payload: dict) -> dict:
     timestamp = str(int(time.time()))
     headers = {
         "Content-Type": "application/json",
-        "User-Agent": f"WebBorders-Webhooks/{__version__}",
+        "User-Agent": f"NetLens-Webhooks/{__version__}",
         "X-WebBorders-Event": event_type,
         "X-WebBorders-Delivery": delivery_id,
         "X-WebBorders-Timestamp": timestamp,

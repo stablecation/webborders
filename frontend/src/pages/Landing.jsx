@@ -14,7 +14,7 @@ const PIPELINE = [
 ];
 
 const PRINCIPLES = [
-  [Scale, "Observations, not accusations", "A failed test is evidence of what happened, not why. WebBorders never labels a service as blocked or censored from connectivity failures alone."],
+  [Scale, "Observations, not accusations", "A failed test is evidence of what happened, not why. NetLens never labels a service as blocked or censored from connectivity failures alone."],
   [Server, "Datacenter is not countrywide", "Cloud reference agents are always shown in a separate layer and never count towards a country's community status."],
   [EyeOff, "Volunteers stay private", "No volunteer IP addresses, names or emails are published. Agents appear only as pseudonymous ids."],
   [FileCode2, "Open by default", "Apache-2.0 code, documented REST API, JSON and CSV exports, and a public methodology with live thresholds."],
@@ -41,7 +41,7 @@ export default function Landing() {
               One internet.<br />Different experiences.<br /><span className="text-primary">Know the difference.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base text-muted-foreground">
-              WebBorders measures how websites, APIs and digital services behave across countries and networks, using volunteer
+              NetLens measures how websites, APIs and digital services behave across countries and networks, using volunteer
               agents that run small, polite DNS, TCP, TLS and HTTP checks against approved public endpoints.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -105,15 +105,15 @@ export default function Landing() {
 
       <section className="wb-container py-14">
         <p className="wb-eyebrow mb-3">Standing on shoulders</p>
-        <h2 className="text-2xl font-bold sm:text-3xl">How WebBorders differs from OONI and RIPE Atlas</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">How NetLens differs from OONI and RIPE Atlas</h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
-          OONI and RIPE Atlas are mature, respected projects. WebBorders does not try to replace them. It focuses on a narrower,
+          OONI and RIPE Atlas are mature, respected projects. NetLens does not try to replace them. It focuses on a narrower,
           service-level question and links to their data wherever deeper investigation is needed.
         </p>
         <div className="mt-8 overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[720px] text-sm" data-testid="landing-comparison-table">
             <thead className="bg-muted/50 text-left">
-              <tr><th className="p-4" /><th className="p-4 text-primary">WebBorders</th><th className="p-4">OONI</th><th className="p-4">RIPE Atlas</th></tr>
+              <tr><th className="p-4" /><th className="p-4 text-primary">NetLens</th><th className="p-4">OONI</th><th className="p-4">RIPE Atlas</th></tr>
             </thead>
             <tbody>
               {COMPARISON.map(([label, ...cells]) => (

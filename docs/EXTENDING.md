@@ -1,6 +1,6 @@
 # Extension points
 
-WebBorders is designed so that common additions touch one file and one registration line.
+NetLens is designed so that common additions touch one file and one registration line.
 
 ## Service adapters
 

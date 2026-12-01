@@ -15,7 +15,7 @@ CODE_SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx"}
 SECRET_NAMES = r"JWT_SECRET|IP_HASH_SECRET|ADMIN_PASSWORD|WEBBORDERS_AGENT_KEY|[A-Z0-9_]*(?:API_KEY|SECRET_KEY|ACCESS_TOKEN|PRIVATE_KEY)"
 CONTENT_RULES = {
     "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    "WebBorders agent key": re.compile(r"wbk_[0-9a-f]{12}_[A-Za-z0-9_\-]{40,}"),
+    "NetLens agent key": re.compile(r"wbk_[0-9a-f]{12}_[A-Za-z0-9_\-]{40,}"),
     "webhook signing secret": re.compile(r"whsec_[A-Za-z0-9_\-]{32,}"),
     "AWS access key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     "GitHub token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"),

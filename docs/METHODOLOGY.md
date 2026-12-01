@@ -1,6 +1,6 @@
 # Methodology
 
-This document explains exactly what WebBorders measures, how results are validated and aggregated, and what conclusions they do and do not support. The live values used by an instance are published at `/api/v1/methodology` and on the site's Methodology page.
+This document explains exactly what NetLens measures, how results are validated and aggregated, and what conclusions they do and do not support. The live values used by an instance are published at `/api/v1/methodology` and on the site's Methodology page.
 
 ## What is measured
 

@@ -90,7 +90,7 @@ export default function ApiDocs() {
         </>}
       />
       <div className="mt-6 space-y-6">
-        <CodeBlock code={`curl ${API_BASE}/v1/services\ncurl "${API_BASE}/v1/export?format=csv&days=30&vantage=community" -o webborders.csv`} copyTestId="api-quickstart-copy" />
+        <CodeBlock code={`curl ${API_BASE}/v1/services\ncurl "${API_BASE}/v1/export?format=csv&days=30&vantage=community" -o netlens.csv`} copyTestId="api-quickstart-copy" />
         {GROUPS.map(([title, endpoints]) => (
           <Panel key={title} title={title}>
             {endpoints.map(([method, path, text, example]) => <Endpoint key={path} method={method} path={path} text={text} example={example} />)}

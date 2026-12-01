@@ -36,7 +36,7 @@ async def export(
     code = country_or_400(country)
     rows = await aggregation.export_rows(service, code, vantage, days, granularity)
     meta = {
-        "source": "WebBorders",
+        "source": "NetLens",
         "generated_at": iso(utcnow()),
         "methodology_version": METHODOLOGY_VERSION,
         "license": settings.data_license,
@@ -48,7 +48,7 @@ async def export(
         ],
         "demo_data": False,
     }
-    filename = f"webborders-{service or 'all'}-{code or 'all'}-{days}d.{exporter.extension}"
+    filename = f"netlens-{service or 'all'}-{code or 'all'}-{days}d.{exporter.extension}"
     return Response(
         content=exporter.render(rows, meta),
         media_type=exporter.media_type,

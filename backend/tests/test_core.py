@@ -67,4 +67,4 @@ def test_export_formats_render():
     csv_text = EXPORT_FORMATS["csv"].render(rows, {})
     assert csv_text.splitlines()[0].startswith("period_start,granularity,service_slug")
     assert "github,DE" in csv_text
-    assert '"rows"' in EXPORT_FORMATS["json"].render(rows, {"source": "WebBorders"})
+    assert '"rows"' in EXPORT_FORMATS["json"].render(rows, {"source": "NetLens"})

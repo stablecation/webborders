@@ -44,7 +44,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="WebBorders API",
+    title="NetLens API",
     version=__version__,
     description="Open, community-powered internet availability measurements. Observations, not explanations.",
     docs_url="/api/docs",

@@ -109,7 +109,7 @@ async def delete_webhook(webhook_id: str, user: UserDoc = Depends(current_user))
 async def test_webhook(webhook_id: str, user: UserDoc = Depends(current_user)):
     hook = await _own_webhook(webhook_id, user)
     await rate_limit.enforce(f"webhook-test:{user.id}", 5, 60, message="Too many test deliveries; wait a minute")
-    payload = {"test": True, "message": "Test delivery from WebBorders. This is not an availability observation.", "sent_at": iso(utcnow())}
+    payload = {"test": True, "message": "Test delivery from NetLens. This is not an availability observation.", "sent_at": iso(utcnow())}
     return await alerts.deliver(hook, "webhook.test", payload)
 
 
