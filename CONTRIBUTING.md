@@ -22,6 +22,16 @@ cd frontend && yarn install && CI=true yarn test --watchAll=false
 
 Backend tests create a uniquely named throwaway database (`webborders_pytest_<random>`) on the MongoDB at `MONGO_URL` and drop only that database afterwards. Never point tests at a production server.
 
+## Mobile navigation checklist
+
+Check [`MobileMenu`](frontend/src/components/layout/Navbar.jsx) and its [`Sheet`](frontend/src/components/ui/sheet.jsx) in a signed-out browser at 390 × 844 CSS pixels. Start on `/` with English selected.
+
+- [ ] Tap **Open menu** (`nav-mobile-menu`). A panel titled **NetLens** opens from the right over a dimmed page.
+- [ ] Tap **Services** (`mobile-nav-services`). The panel closes, the URL changes to `/services` and the Services link is marked as current when you reopen the menu.
+- [ ] Tap **Close** (×). Reopen and tap the dimmed area outside the panel. Both actions dismiss the menu and leave you on `/services`.
+- [ ] Tab to **Open menu** and press Enter. Focus moves inside the panel. Use Tab and Shift+Tab to cycle through the links and **Close**. Focus stays in the panel.
+- [ ] Press Escape. The panel closes without changing the route and focus returns to **Open menu**. Press Enter to reopen it, Tab to **Dashboard** and press Enter. The panel closes and the URL changes to `/dashboard`.
+
 ## Ground rules for changes
 
 - **Never fabricate data.** No placeholder statistics, sample agents or simulated measurements in code, fixtures shipped to users, or screenshots. Empty states must say *insufficient data*.
